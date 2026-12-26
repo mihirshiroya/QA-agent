@@ -41,12 +41,13 @@
   - [x] 05.5 Add requirement entry, run list and run detail pages; import the Step 03 results.
   - PostgreSQL migration and history tests passed. Four browser results imported, original report unchanged after revision. Host Chromium has no container digest.
 
-- [ ] **Step 06: Contracts, verdicts and metrics**
-  - [ ] 06.1 Define versioned job, event and result schemas in contracts/.
-  - [ ] 06.2 Implement statuses: Pass, Fail, Error, Blocked, Cancelled, Skipped, Flaky, Needs review.
-  - [ ] 06.3 Implement run status rules (D4). Fail then passing retry = Flaky. Missing visual baseline = Needs review.
-  - [ ] 06.4 Implement Planned, Exercised and Verified over the frozen criteria; N/A when the total is zero.
-  - [ ] 06.5 Table-driven tests: empty suite, partial run, duplicate mappings, mixed retries.
+- [x] **Step 06: Contracts, verdicts and metrics**
+  - [x] 06.1 Define versioned job, event and result schemas in contracts/.
+  - [x] 06.2 Implement statuses: Pass, Fail, Error, Blocked, Cancelled, Skipped, Flaky, Needs review.
+  - [x] 06.3 Implement run status rules (D4). Fail then passing retry = Flaky. Missing visual baseline = Needs review.
+  - [x] 06.4 Implement Planned, Exercised and Verified over the frozen criteria; N/A when the total is zero.
+  - [x] 06.5 Table-driven tests: empty suite, partial run, duplicate mappings, mixed retries.
+  - Parametrized verdict tests passed including partial results and mixed retries. Ten criteria produced 80/70/50 percent.
 
 - [ ] **Step 07: Isolated runner**
   - [ ] 07.1 Wrap the harness in FastAPI: POST /internal/jobs, GET and DELETE /internal/jobs/{id}.
