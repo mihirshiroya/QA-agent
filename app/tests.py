@@ -164,3 +164,55 @@ class Access(TestCase):
             self.assertEqual(diagnose("Fail", [1], provider)["citations"], [1])
         self.client.force_login(User.objects.create(username="outsider"))
         self.assertEqual(self.client.get(url).status_code, 404)
+
+    def test_issue(self) -> None:
+        from unittest.mock import patch
+
+        from .models import Attempt, Finding, Run, StepResult
+
+        self.client.post(self.url + "history/", {"demo": "yes"})
+        original = Attempt.objects.get(status="Fail")
+        second = Attempt.objects.create(
+            run=original.run, case=original.case, status="Fail"
+        )
+        url = self.url + "issues/"
+        self.client.post(url, {"attempt": original.pk})
+        finding = Finding.objects.get()
+        self.client.post(url, {"attempt": second.pk, "match": finding.pk})
+        self.assertEqual(finding.failures.count(), 2)
+
+        def change(state: str, rerun: int = 0) -> int:
+            return self.client.post(
+                url, {"finding": finding.pk, "state": state, "rerun": rerun}
+            ).status_code
+
+        self.assertEqual(change("Dismissed"), 409)
+        self.assertEqual(change("In progress"), 302)
+        self.assertEqual(change("Ready for retest"), 302)
+        self.assertEqual(change("Verified", original.run.pk), 404)
+        rerun = Run.objects.create(
+            revision=original.run.revision,
+            status="Pass",
+            snapshot=dict(original.run.snapshot, parent=original.run.pk),
+        )
+        attempt = Attempt.objects.create(run=rerun, case=original.case, status="Pass")
+        self.assertEqual(change("Verified", rerun.pk), 409)
+        for step in StepResult.objects.filter(attempt=original):
+            StepResult.objects.create(
+                attempt=attempt,
+                data=dict(step.data, actual=step.data["expected"], passed=True),
+            )
+        self.assertEqual(change("Verified", rerun.pk), 302)
+        self.assertEqual(change("Open"), 302)
+        with (
+            patch.dict(
+                "os.environ", {f"QA_GITHUB_INSTALLATION_{self.project.pk}": "1"}
+            ),
+            patch("app.github.lookup", return_value=(["org/project"], "a" * 40)),
+        ):
+            page = self.client.post(
+                self.url + "repository/", {"repo": "org/project", "branch": "main"}
+            )
+            self.assertContains(page, "Selected")
+        self.client.post(self.url + "repository/", {"disconnect": "1"})
+        self.assertContains(self.client.get(f"/runs/{rerun.pk}/"), "Pass")

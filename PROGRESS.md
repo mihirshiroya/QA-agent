@@ -108,12 +108,13 @@
   - Ten unchanged Chromium captures were identical. Clipping changed 5.26% and price displacement 0.305%. Viewport, locale, timezone and font are fixed. Browser image remains unpinned.
 
 - [ ] **Step 14: Issues and GitHub (Q11, Q12)**
-  - [ ] 14.1 Fingerprint by project, criterion, assertion and category; reviewer confirms matches.
-  - [ ] 14.2 Add prefilled issues with severity, owner, steps and evidence.
-  - [ ] 14.3 Open → In progress → Ready for retest → Verified, with reopen and reasoned dismissal.
-  - [ ] 14.4 Require a passing rerun of the affected revision to verify.
+  - [x] 14.1 Fingerprint by project, criterion, assertion and category; reviewer confirms matches.
+  - [x] 14.2 Add prefilled issues with severity, owner, steps and evidence.
+  - [x] 14.3 Open → In progress → Ready for retest → Verified, with reopen and reasoned dismissal.
+  - [x] 14.4 Require a passing rerun of the affected revision to verify.
   - [ ] 14.5 Add read-only GitHub App: repository picker, branch to commit, short-lived tokens, disconnect.
-  - [ ] 14.6 Label a commit "selected" unless trusted build metadata verifies it.
+  - [x] 14.6 Label a commit "selected" unless trusted build metadata verifies it.
+  - Two failures linked to one issue. Wrong and incomplete reruns rejected. Passing repair, reopen and disconnect tested. GitHub lookup mocked pending credentials.
 
 - [ ] **Step 15: Evaluate and package**
   - [ ] 15.1 Run the benchmark from clean fixtures; save outcomes, model versions, cost, p50 and p95, misses and false alerts.

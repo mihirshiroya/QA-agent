@@ -19,6 +19,8 @@ from django.views.static import serve
 
 from .designer import designer
 from .evidence import download, link
+from .github import repository
+from .issues import issues
 from .models import Artifact, Membership, Project
 from .reports import api_report, report_data
 from .runs import routes
@@ -162,3 +164,9 @@ urlpatterns.append(path("evidence/<str:token>", download))
 urlpatterns.append(path("runs/<int:pk>/designer/", designer))
 urlpatterns.append(path("api/runs/<int:pk>/report", api_report))
 urlpatterns.append(path("runs/<int:pk>/visual/", review, name="visual"))
+urlpatterns.extend(
+    [
+        path("projects/<int:pk>/issues/", issues, name="issues"),
+        path("projects/<int:pk>/repository/", repository, name="repository"),
+    ]
+)

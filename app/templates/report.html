@@ -17,3 +17,4 @@
 {% for name,url in items %}{% if url %}<a href="{{ url }}">{{ name }}</a>{% else %}{{ name }} expired{% endif %}{% empty %}Missing or expired{% endfor %}
 <a href="/runs/{{ run.pk }}/designer/">Inspect case</a>
 {% for name,url in items %}{% if name == "candidate.png" %}<a href="/runs/{{ run.pk }}/visual/">Visual review</a>{% endif %}{% endfor %}
+{% if run.snapshot.selected_commit %}<p>Selected commit · {{ run.snapshot.selected_commit.sha }}</p>{% endif %}

@@ -100,3 +100,19 @@ class Outbox(models.Model):
 
     class Meta:
         unique_together = [("project", "key")]
+
+
+class Finding(models.Model):
+    issue = models.OneToOneField(Issue, on_delete=models.CASCADE)
+    fingerprint = models.CharField(max_length=64, db_index=True)
+    owner = models.ForeignKey(User, on_delete=models.PROTECT)
+    severity = models.CharField(max_length=16)
+    category = models.CharField(max_length=24)
+    failures = models.ManyToManyField(Attempt)
+
+
+class Selection(models.Model):
+    project = models.OneToOneField(Project, on_delete=models.CASCADE)
+    repository = models.CharField(max_length=256)
+    branch = models.CharField(max_length=256)
+    sha = models.CharField(max_length=40)

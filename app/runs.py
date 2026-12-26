@@ -18,6 +18,7 @@ from .models import (
     RequirementRevision,
     Run,
     RunEvent,
+    Selection,
 )
 
 
@@ -81,6 +82,11 @@ def api(request: HttpRequest, pk: int, action: str = "detail") -> HttpResponse:
                 "parent": pk,
                 "build": "local",
             }
+        snapshot["selected_commit"] = (
+            Selection.objects.filter(project=project)
+            .values("repository", "branch", "sha")
+            .first()
+        )
         run = Run.objects.create(revision=rev, status="Queued", snapshot=snapshot)
         Outbox.objects.create(project=project, key=key, run=run)
         update(run, "Queued", "Waiting for worker")

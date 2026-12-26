@@ -1,0 +1,14 @@
+<h1>Failure review</h1>
+{% for a in failures %}
+<h2>{{ a.case.criterion.key }} · {{ a.case.assertion_id }}</h2>
+<a href="/runs/{{ a.run_id }}/">Steps and evidence #{{ a.run_id }}</a>
+{% if member.role != 'viewer' %}<form method="post">{% csrf_token %}<input type="hidden" name="attempt" value="{{ a.pk }}">
+<select name="category"><option>unknown</option><option>product</option><option>test</option><option>data</option></select>
+<select name="severity"><option>medium</option><option>high</option><option>low</option></select>
+<select name="match"><option value="">New issue</option>{% for f,states in rows %}<option value="{{ f.pk }}">Confirm match #{{ f.pk }} · {{ f.category }}</option>{% endfor %}</select><button>Link failure</button></form>{% endif %}{% endfor %}
+<h1>Issues</h1>{% for f,states in rows %}<h2>#{{ f.pk }} · {{ f.issue.status }} · {{ f.severity }} · {{ f.owner }}</h2>
+{% for a in f.failures.all %}<a href="/runs/{{ a.run_id }}/">Run {{ a.run_id }}</a>{% endfor %}
+{% if member.role != 'viewer' %}<form method="post">{% csrf_token %}<input type="hidden" name="finding" value="{{ f.pk }}">
+<select name="state">{% for state in states %}<option>{{ state }}</option>{% endfor %}</select>
+<label>Passing rerun ID <input name="rerun" type="number"></label>
+<label>Reason <input name="reason"></label><button>Update</button></form>{% endif %}{% endfor %}

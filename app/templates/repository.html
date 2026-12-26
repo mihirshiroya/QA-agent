@@ -1,0 +1,3 @@
+<h1>Read-only GitHub App</h1>
+{% if selection %}<p>Selected · {{ selection.repository }} / {{ selection.branch }} · {{ selection.sha }}</p>{% endif %}
+<form method="post">{% csrf_token %}{% if repos %}<select name="repo">{% for repo in repos %}<option>{{ repo }}</option>{% endfor %}</select><label>Branch <input name="branch" value="main"></label><button>Select commit</button>{% else %}<button>List repositories</button>{% endif %}<button name="disconnect">Disconnect</button></form>

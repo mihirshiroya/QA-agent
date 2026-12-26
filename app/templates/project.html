@@ -4,3 +4,4 @@
 <select name="role"><option>viewer</option><option>editor</option></select><button>Set role</button></form>
 {% endif %}
 <a href="{% url "history" member.project_id %}">Requirements and run history</a>
+<a href="issues/">Issues</a>{% if member.role == "owner" %}<a href="repository/">GitHub</a>{% endif %}
