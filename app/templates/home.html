@@ -1,3 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
 <h1>QA projects</h1>
 {% for project in projects %}<p><a href="{% url 'project' project.pk %}">{{ project.origin }} · {{ project.fixture_ref }}</a></p>{% endfor %}
 <h2>New project</h2><form method="post">{% csrf_token %}{{ form.as_p }}<button>Create</button></form>
+
+{% endblock %}

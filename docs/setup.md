@@ -30,3 +30,11 @@ container actually receives its requested cgroup v2 limits. A successful
 check alone does not authorize staging execution. The private API currently
 has no production supervisor. Keep staging disabled until a disposable
 sandbox with network restrictions and job timeouts passes integration tests.
+
+## Cloud refresh
+
+After restoring a snapshot, run `sh infra/cloud.sh`, then
+`docker compose up -d --wait` and `.venv/bin/python manage.py migrate`.
+The web server and the single local worker must be restarted as described
+in the README. The worker includes Celery beat. Running multiple schedulers
+is unnecessary. The private runner API is independent and remains disabled.

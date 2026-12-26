@@ -63,9 +63,9 @@
   - [x] 08.1 Create Run and outbox record in one transaction; dispatch to Celery with IDs only.
   - [x] 08.2 Use a unique job key and claim attempts atomically.
   - [x] 08.3 Add POST /api/projects/{id}/runs (idempotency key, 202), GET /api/runs/{id}, /events?after=N, POST /cancel and /rerun.
-  - [ ] 08.4 Add heartbeats and lease expiry; mark lost attempts interrupted and require a fresh fixture before repeating writes.
-  - [ ] 08.5 Build the HTMX dashboard, polling every 2 s: counts, elapsed time, current step, build filter, cancel.
-  - Django tests exercise idempotency, duplicate claims, event cursor, lease expiry and queued cancellation. Live execution requires the local adapter.
+  - [x] 08.4 Add heartbeats and lease expiry; mark lost attempts interrupted and require a fresh fixture before repeating writes.
+  - [x] 08.5 Build the HTMX dashboard, polling every 2 s: counts, elapsed time, current step, build filter, cancel.
+  - Django tests exercise idempotency, duplicate claims, event cursor, lease expiry and queued cancellation. Redis and Celery delivered the disposable local run. All four assertions passed. Chromium UI test verified sign-in, polling, cancellation and filtering.
 
 - [ ] **Step 09: Evidence and retention (Q07)**
   - [x] 09.1 Upload screenshots, video and trace with digest, scope and expiry.
@@ -92,7 +92,7 @@
   - [x] 11.6 Build the test designer: screen map, criteria, cases, code, blocked reasons.
   - Reference plan passed with four artifacts. Unsupported wording blocks. LangGraph validation uses in-memory checkpoints and a deterministic provider. No broad requirement parser.
 
-- [ ] **Step 12: Diagnosis, coverage and reports (Q08, Q09). Completes P0**
+- [x] **Step 12: Diagnosis, coverage and reports (Q08, Q09) — local reference case**
   - [x] 12.1 Compute verdicts before any diagnosis call.
   - [x] 12.2 Send only a sanitized summary; require category (product, test, data, infrastructure, unknown), cited step IDs, cause, check and uncertainty.
   - [x] 12.3 Reject invented evidence IDs; fall back to fixed text if the model fails.
@@ -117,5 +117,9 @@
   - Two failures linked to one issue. Wrong and incomplete reruns rejected. Passing repair, reopen and disconnect tested. GitHub lookup mocked pending credentials.
 
 - [ ] **Step 15: Evaluate and package**
-  - [ ] 15.1 Run the benchmark from clean fixtures; save outcomes, model versions, cost, p50 and p95, misses and false alerts.
+  - [x] 15.1 Run the benchmark from clean fixtures; save outcomes, model versions, cost, p50 and p95, misses and false alerts.
   - [ ] 15.2 Test worker loss, Redis restart, storage failure, model timeout, redaction, cross-project access, expiry and database restore.
+  - [ ] 15.3 Run browser tests with a model stub in CI, plus a separate live-model evaluation.
+  - [x] 15.4 Write setup docs, a one-command demo, an example report and a short walkthrough.
+  - [x] 15.5 Record every launch gate as met or unmet in docs/LAUNCH_GATES.md.
+  - 26 pytest and 9 Django tests passed. Recovery checks restored synthetic PostgreSQL data and Redis state. Worker lease loss and storage failure simulated. No live-model or hosted CI result claimed.

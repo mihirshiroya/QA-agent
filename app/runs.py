@@ -1,3 +1,4 @@
+from collections import Counter
 from uuid import uuid4
 
 from django.contrib.auth.decorators import login_required
@@ -124,7 +125,16 @@ def board(request: HttpRequest, pk: int) -> HttpResponse:
             else now()
         )
         rows.append((run, event, int((end - run.created).total_seconds())))
-    return render(request, "board.html", dict(rows=rows, member=member, key=uuid4()))
+    return render(
+        request,
+        "board.html",
+        dict(
+            rows=rows,
+            counts=dict(Counter(row[0].status for row in rows)),
+            member=member,
+            key=uuid4(),
+        ),
+    )
 
 
 routes = [

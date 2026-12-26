@@ -37,7 +37,10 @@ def perform(pk: int) -> None:
     if compile_case(plan)[1] != attempt.case.script_hash:
         finish(pk, "Blocked", "Script changed. Create a new revision.", [])
         return
-    os.environ.setdefault("PLAYWRIGHT_BROWSERS_PATH", str(Path(".browsers").resolve()))
+    if Path(".browsers/ffmpeg-1013/ffmpeg-linux").exists():
+        os.environ.setdefault(
+            "PLAYWRIGHT_BROWSERS_PATH", str(Path(".browsers").resolve())
+        )
     with TemporaryDirectory() as temp, store() as origin:
         folder = Path(temp)
         with sync_playwright() as pw:

@@ -1,3 +1,5 @@
+{% extends "base.html" %}
+{% block content %}
 <h1>Failure review</h1>
 {% for a in failures %}
 <h2>{{ a.case.criterion.key }} · {{ a.case.assertion_id }}</h2>
@@ -12,3 +14,5 @@
 <select name="state">{% for state in states %}<option>{{ state }}</option>{% endfor %}</select>
 <label>Passing rerun ID <input name="rerun" type="number"></label>
 <label>Reason <input name="reason"></label><button>Update</button></form>{% endif %}{% endfor %}
+
+{% endblock %}

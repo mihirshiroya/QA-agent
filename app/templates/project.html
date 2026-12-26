@@ -1,3 +1,5 @@
+{% extends "base.html" %}
+{% block content %}
 <a href="/">Projects</a><h1>{{ member.project.origin }}</h1>{{ member.role }}
 {% if member.role == "owner" %}
 <form method="post">{% csrf_token %}<label>Username <input name="user"></label>
@@ -5,3 +7,5 @@
 {% endif %}
 <a href="{% url "history" member.project_id %}">Requirements and run history</a>
 <a href="issues/">Issues</a>{% if member.role == "owner" %}<a href="repository/">GitHub</a>{% endif %}
+
+{% endblock %}

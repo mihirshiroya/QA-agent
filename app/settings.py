@@ -42,3 +42,4 @@ INSTALLED_APPS.append("django_htmx")
 TEMPLATES[0]["OPTIONS"] = {
     "context_processors": ["django.template.context_processors.request"]
 }
+STATIC_URL = "/static/"

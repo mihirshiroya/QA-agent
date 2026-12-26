@@ -1,4 +1,5 @@
 <h2>Run monitor · {{ rows|length }} recent</h2>
+{% for status,count in counts.items %}<strong>{{ status }} {{ count }}</strong> {% endfor %}
 {% if member.role != "viewer" %}<form hx-post="/api/projects/{{ member.project_id }}/runs" hx-swap="none">{% csrf_token %}<input type="hidden" name="key" value="{{ key }}"><button>Run latest revision</button></form>{% endif %}
 {% for run,event,seconds in rows %}
 <p><a href="/runs/{{ run.pk }}/">#{{ run.pk }}</a> {{ run.snapshot.build }} · {{ run.status }} · {{ event.data.step }} {% if event %}· {{ seconds }}s{% endif %}</p>

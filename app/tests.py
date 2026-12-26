@@ -216,3 +216,24 @@ class Access(TestCase):
             self.assertContains(page, "Selected")
         self.client.post(self.url + "repository/", {"disconnect": "1"})
         self.assertContains(self.client.get(f"/runs/{rerun.pk}/"), "Pass")
+
+    def test_storage_failure(self) -> None:
+        from unittest.mock import patch
+
+        from .jobs import execute
+        from .models import Run
+
+        self.client.post(
+            self.url + "history/",
+            {"text": "Keep one notebook after reload", "expected": "One notebook"},
+        )
+        pk = self.client.post(
+            f"/api/projects/{self.project.pk}/runs", {"key": "storage"}
+        ).json()["id"]
+        with (
+            patch.dict("os.environ", QA_LOCAL_DEMO="1"),
+            patch("app.evidence.client", side_effect=OSError("unavailable")),
+            self.assertRaises(OSError),
+        ):
+            execute(pk)
+        self.assertEqual(Run.objects.get(pk=pk).status, "Error")

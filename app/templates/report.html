@@ -1,5 +1,6 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><title>Run {{ run.pk }}</title>
-<style>body{font:16px system-ui;max-width:960px;margin:4rem auto;color:#162e34}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #ccc;padding:.6em;text-align:left}a{color:#00685b;margin-right:1em}small{color:#49606d}code{overflow-wrap:anywhere}</style>
+{% extends "base.html" %}
+{% block content %}
+
 <a href="/projects/{{ run.revision.project_id }}/history/">History</a><a href="/api/runs/{{ run.pk }}/report">Report JSON v1</a>
 <p>Planned {{ report.coverage.planned }}% · Exercised {{ report.coverage.exercised }}% · Verified {{ report.coverage.verified }}%</p>
 {% for row in report.criteria %}<p>{{ row.key }} · {{ row.expected }} · {% if row.verified %}Verified{% elif row.exercised %}Unverified{% else %}Untested{% endif %}</p>{% endfor %}
@@ -18,3 +19,5 @@
 <a href="/runs/{{ run.pk }}/designer/">Inspect case</a>
 {% for name,url in items %}{% if name == "candidate.png" %}<a href="/runs/{{ run.pk }}/visual/">Visual review</a>{% endif %}{% endfor %}
 {% if run.snapshot.selected_commit %}<p>Selected commit · {{ run.snapshot.selected_commit.sha }}</p>{% endif %}
+
+{% endblock %}
