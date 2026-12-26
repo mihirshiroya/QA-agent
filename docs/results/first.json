@@ -1,0 +1,39 @@
+{
+  "status": "Pass",
+  "script_hash": "d6ed3de243bcd224855660c4e5cff2a0569fa2aa8bc476576f2c0565ed7daf25",
+  "steps": [
+    {
+      "phase": "add",
+      "target": "product",
+      "expected": "Notebook",
+      "passed": true,
+      "actual": "Notebook",
+      "elapsed_ms": 771
+    },
+    {
+      "phase": "add",
+      "target": "Quantity",
+      "expected": "1",
+      "passed": true,
+      "actual": "1",
+      "elapsed_ms": 788
+    },
+    {
+      "phase": "reload",
+      "target": "product",
+      "expected": "Notebook",
+      "passed": true,
+      "actual": "Notebook",
+      "elapsed_ms": 169
+    },
+    {
+      "phase": "reload",
+      "target": "Quantity",
+      "expected": "1",
+      "passed": true,
+      "actual": "1",
+      "elapsed_ms": 185
+    }
+  ],
+  "build": "Build A"
+}

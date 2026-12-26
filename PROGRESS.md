@@ -18,12 +18,13 @@
   - [x] 02.6 Keep switches and answer keys where the agent cannot read them.
   - tests/test_store.py verified two resets and ten expectations across clean and seven isolated variants. Full suite 12 passed.
 
-- [ ] **Step 03: Prove browser verification**
-  - [ ] 03.1 Write a Playwright test: add a notebook, check product and quantity one, reload, check both again.
-  - [ ] 03.2 Use role, label and test ID locators with waiting assertions, never fixed sleeps.
-  - [ ] 03.3 Record step times, expected, actual, screenshots, trace and video (close the context before collecting video).
-  - [ ] 03.4 Make browser or fixture failures report Error, not Fail.
-  - [ ] 03.5 Run clean, faulty and repaired builds; save three result files and the script hash.
+- [x] **Step 03: Prove browser verification**
+  - [x] 03.1 Write a Playwright test: add a notebook, check product and quantity one, reload, check both again.
+  - [x] 03.2 Use role, label and test ID locators with waiting assertions, never fixed sleeps.
+  - [x] 03.3 Record step times, expected, actual, screenshots, trace and video (close the context before collecting video).
+  - [x] 03.4 Make browser or fixture failures report Error, not Fail.
+  - [x] 03.5 Run clean, faulty and repaired builds; save three result files and the script hash.
+  - docs/results shows Pass, post-reload Fail, Pass and TargetClosedError with identical script hashes.
 
 - [ ] **Step 04: Projects, roles and access (Q01)**
   - [ ] 04.1 Configure Django auth with owner, editor and viewer roles.

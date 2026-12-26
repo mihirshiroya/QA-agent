@@ -1,0 +1,7 @@
+{
+  "status": "Error",
+  "script_hash": "d6ed3de243bcd224855660c4e5cff2a0569fa2aa8bc476576f2c0565ed7daf25",
+  "steps": [],
+  "build": "Build C",
+  "error": "TargetClosedError"
+}
