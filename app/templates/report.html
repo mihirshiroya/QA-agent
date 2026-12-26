@@ -1,3 +1,12 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Run {{ run.pk }}</title>
+<style>body{font:16px system-ui;max-width:960px;margin:4rem auto;color:#162e34}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #ccc;padding:.6em;text-align:left}a{color:#00685b;margin-right:1em}small{color:#49606d}code{overflow-wrap:anywhere}</style>
+<a href="/projects/{{ run.revision.project_id }}/history/">History</a><a href="/api/runs/{{ run.pk }}/report">Report JSON v1</a>
+<p>Planned {{ report.coverage.planned }}% · Exercised {{ report.coverage.exercised }}% · Verified {{ report.coverage.verified }}%</p>
+{% for row in report.criteria %}<p>{{ row.key }} · {{ row.expected }} · {% if row.verified %}Verified{% elif row.exercised %}Unverified{% else %}Untested{% endif %}</p>{% endfor %}
+{% if run.status != 'Pass' %}<p>{{ report.diagnosis.cause }} · {{ report.diagnosis.check }} · {{ report.diagnosis.uncertainty }}</p>{% endif %}
+{% for event in report.events %}<p>{{ event.created }} {{ event.data.step }}</p>{% endfor %}
+{% for item in report.history %}<a href="/runs/{{ item.id }}/">#{{ item.id }} {{ item.status }}</a>{% endfor %}
+{% for item in report.evidence %}<p>Artifact {{ item.id }} expires {{ item.expires }}</p>{% endfor %}
 <h1>{{ run.status }} · {{ run.snapshot.build }}</h1><p>{{ run.revision.text }}</p>
 {% for attempt in run.attempt_set.all %}
 <p>{{ attempt.case.criterion.expected }}</p><code>{{ attempt.case.script_hash }}</code>

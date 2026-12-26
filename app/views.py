@@ -20,6 +20,7 @@ from django.views.static import serve
 from .designer import designer
 from .evidence import download, link
 from .models import Artifact, Membership, Project
+from .reports import api_report, report_data
 from .runs import routes
 
 if TYPE_CHECKING:
@@ -132,7 +133,9 @@ def report(request: HttpRequest, pk: int) -> HttpResponse:
         )
         for item in Artifact.objects.filter(attempt__run=run)
     ]
-    return render(request, "report.html", {"run": run, "items": items})
+    return render(
+        request, "report.html", {"run": run, "items": items, "report": report_data(run)}
+    )
 
 
 urlpatterns.extend(
@@ -156,3 +159,4 @@ urlpatterns.append(
 )
 urlpatterns.append(path("evidence/<str:token>", download))
 urlpatterns.append(path("runs/<int:pk>/designer/", designer))
+urlpatterns.append(path("api/runs/<int:pk>/report", api_report))

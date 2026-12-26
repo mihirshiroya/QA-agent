@@ -93,11 +93,12 @@
   - Reference plan passed with four artifacts. Unsupported wording blocks. LangGraph validation uses in-memory checkpoints and a deterministic provider. No broad requirement parser.
 
 - [ ] **Step 12: Diagnosis, coverage and reports (Q08, Q09). Completes P0**
-  - [ ] 12.1 Compute verdicts before any diagnosis call.
-  - [ ] 12.2 Send only a sanitized summary; require category (product, test, data, infrastructure, unknown), cited step IDs, cause, check and uncertainty.
-  - [ ] 12.3 Reject invented evidence IDs; fall back to fixed text if the model fails.
-  - [ ] 12.4 Build the criterion matrix, HTML report and versioned GET /api/runs/{id}/report.
-  - [ ] 12.5 Show gaps, failed and untested criteria first, history, timing and expiry.
+  - [x] 12.1 Compute verdicts before any diagnosis call.
+  - [x] 12.2 Send only a sanitized summary; require category (product, test, data, infrastructure, unknown), cited step IDs, cause, check and uncertainty.
+  - [x] 12.3 Reject invented evidence IDs; fall back to fixed text if the model fails.
+  - [x] 12.4 Build the criterion matrix, HTML report and versioned GET /api/runs/{id}/report.
+  - [x] 12.5 Show gaps, failed and untested criteria first, history, timing and expiry.
+  - Failure and history reports tested with the provider off. Timeout and fabricated citations fall back to fixed text.
 
 - [ ] **Step 13: Visual regression (Q10)**
   - [ ] 13.1 Pin viewport, fonts, image, timezone, locale and data; disable transitions; mask approved regions.

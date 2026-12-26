@@ -132,3 +132,25 @@ class Access(TestCase):
         )
         Artifact.objects.update(expires=now())
         purge()
+
+    def test_report(self) -> None:
+        from .models import Run
+        from .reports import diagnose
+
+        self.client.post(self.url + "history/", {"demo": "yes"})
+        pk = Run.objects.get(status="Fail").pk
+        url = f"/api/runs/{pk}/report"
+        report = self.client.get(url).json()
+        self.assertEqual(
+            report["coverage"], {"planned": 100, "exercised": 100, "verified": 0}
+        )
+        self.assertEqual(len(report["diagnosis"]["citations"]), 2)
+        from unittest.mock import Mock
+
+        for provider in (
+            Mock(side_effect=TimeoutError),
+            Mock(return_value=dict(report["diagnosis"], citations=[999])),
+        ):
+            self.assertEqual(diagnose("Fail", [1], provider)["citations"], [1])
+        self.client.force_login(User.objects.create(username="outsider"))
+        self.assertEqual(self.client.get(url).status_code, 404)
