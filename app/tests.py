@@ -57,3 +57,29 @@ class Access(TestCase):
         self.assertEqual(original.content, self.client.get(report).content)
         self.client.force_login(User.objects.create(username="other"))
         self.assertEqual(self.client.get(report).status_code, 404)
+
+    def test_jobs(self) -> None:
+        from django.utils.timezone import now
+
+        from .jobs import claim, dispatch, execute
+        from .models import Attempt, Outbox, Run
+
+        self.client.post(self.url + "history/", {"demo": "yes"})
+        url = f"/api/projects/{self.project.pk}/runs"
+        pk = self.client.post(url, {"key": "one"}).json()["id"]
+        self.assertEqual(self.client.post(url, {"key": "one"}).json()["id"], pk)
+        self.assertContains(self.client.get(self.url + "board/"), "Queued")
+        self.assertIsNotNone(claim(pk))
+        execute(pk)
+        self.assertEqual(Attempt.objects.filter(run_id=pk).count(), 1)
+        Outbox.objects.filter(run_id=pk).update(lease=now())
+        dispatch()
+        self.assertEqual(Run.objects.get(pk=pk).status, "Error")
+        self.assertEqual(
+            len(self.client.get(f"/api/runs/{pk}/events?after=0").json()["events"]), 3
+        )
+        new = self.client.post(f"/api/runs/{pk}/rerun", {"key": "two"}).json()["id"]
+        self.client.post(f"/api/runs/{new}/cancel")
+        execute(new)
+        self.assertEqual(Run.objects.get(pk=new).status, "Cancelled")
+        self.assertFalse(Attempt.objects.filter(run_id=new).exists())

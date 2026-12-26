@@ -1,0 +1,7 @@
+<h2>Run monitor · {{ rows|length }} recent</h2>
+{% if member.role != "viewer" %}<form hx-post="/api/projects/{{ member.project_id }}/runs" hx-swap="none">{% csrf_token %}<input type="hidden" name="key" value="{{ key }}"><button>Run latest revision</button></form>{% endif %}
+{% for run,event,seconds in rows %}
+<p><a href="/runs/{{ run.pk }}/">#{{ run.pk }}</a> {{ run.snapshot.build }} · {{ run.status }} · {{ event.data.step }} {% if event %}· {{ seconds }}s{% endif %}</p>
+{% if member.role != "viewer" %}<form hx-swap="none">{% csrf_token %}<input type="hidden" name="key" value="{{ key }}-{{ run.pk }}">
+{% if run.status == 'Running' or run.status == 'Queued' %}<button hx-post="/api/runs/{{ run.pk }}/cancel">Cancel</button>{% else %}<button hx-post="/api/runs/{{ run.pk }}/rerun">Rerun</button>{% endif %}</form>{% endif %}
+{% endfor %}

@@ -1,3 +1,4 @@
+<script src="/htmx.js"></script><form><label>Filter by build <input name="build" value="{{ request.GET.build }}"></label><button>Apply</button></form><section hx-get="/projects/{{ member.project_id }}/board/?build={{ request.GET.build|urlencode }}" hx-trigger="load, every 2s"></section>
 <a href="/">Projects</a><h1>Requirements</h1>
 {% if member.role != "viewer" %}
 <form method="post">{% csrf_token %}

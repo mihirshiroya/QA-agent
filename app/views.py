@@ -1,5 +1,7 @@
+from pathlib import Path
 from typing import TYPE_CHECKING
 
+import django_htmx
 from django import forms
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import LoginView
@@ -12,8 +14,10 @@ from django.http import (
 )
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import path
+from django.views.static import serve
 
 from .models import Membership, Project
+from .runs import routes
 
 if TYPE_CHECKING:
     BaseSetup = forms.ModelForm[Project]
@@ -126,4 +130,17 @@ urlpatterns.extend(
         path("projects/<int:pk>/history/", history, name="history"),
         path("runs/<int:pk>/", report, name="report"),
     ]
+)
+urlpatterns.extend(routes)
+urlpatterns.append(
+    path(
+        "htmx.js",
+        serve,
+        {
+            "path": "htmx-2.min.js",
+            "document_root": str(
+                Path(django_htmx.__file__).parent / "static/django_htmx"
+            ),
+        },
+    )
 )

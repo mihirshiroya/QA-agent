@@ -3,7 +3,11 @@ name = "qa-agent"
 version = "0.1.0"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "celery-types==0.26.0",
+    "celery[redis]==5.7.0",
     "django>=5.2,<5.3",
+    "django-htmx==1.29.0",
+    "django-stubs-ext==6.1.4",
     "fastapi==0.168.5",
     "httpx==0.29.0",
     "playwright==1.66.1",

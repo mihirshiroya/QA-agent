@@ -89,3 +89,14 @@ class AuditEvent(models.Model):
     user = models.ForeignKey(User, on_delete=models.PROTECT)
     action = models.TextField()
     created = models.DateTimeField(auto_now_add=True)
+
+
+class Outbox(models.Model):
+    project = models.ForeignKey(Project, on_delete=models.CASCADE)
+    key = models.CharField(max_length=128)
+    run = models.OneToOneField(Run, on_delete=models.CASCADE)
+    sent = models.BooleanField(default=False)
+    lease = models.DateTimeField(null=True)
+
+    class Meta:
+        unique_together = [("project", "key")]

@@ -60,11 +60,12 @@
   - [ ] 07.6 Separate the control channel from the browser network.
 
 - [ ] **Step 08: Queue, APIs and live dashboard (Q05, Q06)**
-  - [ ] 08.1 Create Run and outbox record in one transaction; dispatch to Celery with IDs only.
-  - [ ] 08.2 Use a unique job key and claim attempts atomically.
-  - [ ] 08.3 Add POST /api/projects/{id}/runs (idempotency key, 202), GET /api/runs/{id}, /events?after=N, POST /cancel and /rerun.
+  - [x] 08.1 Create Run and outbox record in one transaction; dispatch to Celery with IDs only.
+  - [x] 08.2 Use a unique job key and claim attempts atomically.
+  - [x] 08.3 Add POST /api/projects/{id}/runs (idempotency key, 202), GET /api/runs/{id}, /events?after=N, POST /cancel and /rerun.
   - [ ] 08.4 Add heartbeats and lease expiry; mark lost attempts interrupted and require a fresh fixture before repeating writes.
   - [ ] 08.5 Build the HTMX dashboard, polling every 2 s: counts, elapsed time, current step, build filter, cancel.
+  - Django tests exercise idempotency, duplicate claims, event cursor, lease expiry and queued cancellation. Live execution requires the local adapter.
 
 - [ ] **Step 09: Evidence and retention (Q07)**
   - [ ] 09.1 Upload screenshots, video and trace with digest, scope and expiry.
