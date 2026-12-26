@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Fieldnotes Store</title>
+<style>
+body{max-width:720px;margin:5rem auto;background:#faf8f2;color:#183932;font:18px system-ui}
+nav,article,form{display:flex;align-items:center;gap:1rem;margin:1rem 0}
+article{background:white;padding:2rem;border:1px solid #deded6;border-radius:14px}
+button,input{font:inherit;padding:.6rem;border:1px solid #385849;border-radius:6px}
+button{color:white;background:#185644;cursor:pointer}a{color:#185644}
+</style>
+<nav><b>Fieldnotes</b><a href="/">Catalog</a><a href="/cart/">Cart</a>{{ user|default:"" }}</nav>
+<div role="status">{{ notice }}</div>
+{% if cart %}
+<h1>Your cart</h1>
+{% if qty %}<article><strong data-testid="product">Notebook</strong>
+<form method="post">{% csrf_token %}<label>Quantity <input size="2" name="qty" value="{{ qty }}"></label>
+<button name="action" value="update">Update</button><button name="action" value="remove">Remove</button></form></article>
+<p data-testid="total">Total ${{ total }}</p>
+<form method="post">{% csrf_token %}<label>Shipping address <input name="address"></label><button name="action" value="checkout">Place order</button></form>
+{% else %}<p>Cart empty</p>{% endif %}
+{% else %}
+<h1>Stationery</h1><a href="/?category=paper">Paper only</a>
+<article><strong>Notebook</strong><span data-testid="price" style="position:relative;top:{{ offset }}px">$5</span>
+<form method="post">{% csrf_token %}<button style="width:{{ width }}px;white-space:nowrap;overflow:hidden" name="action" value="add" data-testid="add">Add notebook</button></form></article>
+{% if pen %}<article>Pen · Sold out</article>{% endif %}
+{% if not user %}<form method="post">{% csrf_token %}<label>User <input size="8" name="user"></label><label>Code <input type="password" name="code" size="8"></label><button name="action" value="login">Sign in</button></form>{% endif %}
+{% endif %}<footer>Build {{ build }}</footer></html>

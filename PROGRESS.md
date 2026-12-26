@@ -9,13 +9,14 @@
   - [x] 01.5 Add .env.example without real secrets, a .gitignore and short setup instructions.
 
   - Fresh clone of 08e6f70 passed sh infra/check.sh with new credentials and volumes. All three services healthy, Ruff and strict mypy clean, three read/write tests passed. CI uses the same command.
-- [ ] **Step 02: Demo store (ground truth)**
-  - [ ] 02.1 Build catalog, cart, sign-in and checkout simulation with accessible names and test IDs.
-  - [ ] 02.2 Add a reset command, seeded accounts, isolated fixture IDs and a build identifier.
-  - [ ] 02.3 Write ten criteria with expected values: sign-in, invalid input, catalog filters, cart addition, quantity change, persistence, removal, totals, required shipping fields, order confirmation.
-  - [ ] 02.4 Add five independent defect switches: lost cart, wrong totals, broken removal, ignored filters, missing validation.
-  - [ ] 02.5 Add two visual variants: clipped button and misaligned price.
-  - [ ] 02.6 Keep switches and answer keys where the agent cannot read them.
+- [x] **Step 02: Demo store (ground truth)**
+  - [x] 02.1 Build catalog, cart, sign-in and checkout simulation with accessible names and test IDs.
+  - [x] 02.2 Add a reset command, seeded accounts, isolated fixture IDs and a build identifier.
+  - [x] 02.3 Write ten criteria with expected values: sign-in, invalid input, catalog filters, cart addition, quantity change, persistence, removal, totals, required shipping fields, order confirmation.
+  - [x] 02.4 Add five independent defect switches: lost cart, wrong totals, broken removal, ignored filters, missing validation.
+  - [x] 02.5 Add two visual variants: clipped button and misaligned price.
+  - [x] 02.6 Keep switches and answer keys where the agent cannot read them.
+  - tests/test_store.py verified two resets and ten expectations across clean and seven isolated variants. Full suite 12 passed.
 
 - [ ] **Step 03: Prove browser verification**
   - [ ] 03.1 Write a Playwright test: add a notebook, check product and quantity one, reload, check both again.

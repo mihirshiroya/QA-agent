@@ -2,7 +2,10 @@
 name = "qa-agent"
 version = "0.1.0"
 requires-python = ">=3.12,<3.13"
-dependencies = []
+dependencies = [
+    "django>=5.2,<5.3",
+    "playwright==1.66.1",
+]
 
 [tool.mypy]
 strict = true
@@ -12,6 +15,7 @@ select = ["E", "F", "I", "B", "UP"]
 
 [dependency-groups]
 dev = [
+    "django-stubs==6.1.4",
     "mypy==2.5.0",
     "pytest==9.2.0",
     "ruff==0.17.8",
