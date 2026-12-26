@@ -2,12 +2,13 @@
 {% block content %}
 <a href="/runs/{{ run.pk }}/">Report</a>
 <h1>{{ run.revision.text }}</h1>
+{% for item in cases %}<a href="?case={{ item.pk }}">{{ item.criterion.key }}</a>{% endfor %}
 {% if case %}<p>{{ case.criterion.key }} · {{ case.criterion.expected }}</p>
 <pre>{{ case.plan }}</pre>
-<a href="?export=1">Export script, fixture and dependencies</a>
+<a href="?case={{ case.pk }}&amp;export=1">Export script, fixture and dependencies</a>
 <details><summary>Python</summary><pre>{{ source }}</pre></details>
-{% else %}No compiled case. The local planner supports one notebook after reload.{% endif %}
-<h2>Discovery and execution</h2>{% for event in events %}<p>{{ event.data.step }}</p>
+{% else %}No validated case. Check the timeline below for missing inputs.{% endif %}
+<h2>Discovery and execution</h2>{% for event in events %}<p>{{ event.data.criterion }} {{ event.data.step }}</p>
 {% if event.data.map %}<details><summary>Observed controls and skipped actions</summary>
 {% for state,controls in event.data.map.screens.items %}<h3>{{ state }}</h3>{% for c in controls %}<p>{{ c.role }} · {{ c.name }} <code>{{ c.id }}</code></p>{% endfor %}{% endfor %}
 {% for reason in event.data.map.skipped %}<p>Skipped · {{ reason }}</p>{% endfor %}{% for review in event.data.map.reviews %}<p>Needs review · {{ review.screen }}</p>{% endfor %}</details>{% endif %}

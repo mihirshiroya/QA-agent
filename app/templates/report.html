@@ -5,12 +5,12 @@
 <p>Planned {{ report.coverage.planned }}% · Exercised {{ report.coverage.exercised }}% · Verified {{ report.coverage.verified }}%</p>
 {% for row in report.criteria %}<p>{{ row.key }} · {{ row.expected }} · {% if row.verified %}Verified{% elif row.exercised %}Unverified{% else %}Untested{% endif %}</p>{% endfor %}
 {% if run.status != 'Pass' %}<p>{{ report.diagnosis.cause }} · {{ report.diagnosis.check }} · {{ report.diagnosis.uncertainty }}</p>{% endif %}
-{% for event in report.events %}<p>{{ event.created }} {{ event.data.step }}</p>{% endfor %}
+{% for event in report.events %}<p>{{ event.created }} {{ event.data.criterion }} {{ event.data.step }}</p>{% endfor %}
 {% for item in report.history %}<a href="/runs/{{ item.id }}/">#{{ item.id }} {{ item.status }}</a>{% endfor %}
 {% for item in report.evidence %}<p>Artifact {{ item.id }} expires {{ item.expires }}</p>{% endfor %}
 <h1>{{ run.status }} · {{ run.snapshot.build }}</h1><p>{{ run.revision.text }}</p>
 {% for attempt in run.attempt_set.all %}
-<p>{{ attempt.case.criterion.expected }}</p><code>{{ attempt.case.script_hash }}</code>
+<p>{{ attempt.case.criterion.key }} · {{ attempt.status }} · {{ attempt.case.criterion.expected }}</p><code>{{ attempt.case.script_hash }}</code>
 <table><tr><th>Phase<th>Target<th>Expected<th>Actual<th>Time (ms)<th>Passed</tr>
 {% for step in attempt.stepresult_set.all %}<tr><td>{{ step.data.phase }}<td>{{ step.data.target }}<td>{{ step.data.expected }}<td>{{ step.data.actual }}<td>{{ step.data.elapsed_ms }}<td>{{ step.data.passed }}</tr>{% endfor %}</table>
 {% endfor %}

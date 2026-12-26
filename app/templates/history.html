@@ -4,8 +4,14 @@
 <a href="/">Projects</a><h1>Requirements</h1>
 {% if member.role != "viewer" %}
 <form method="post">{% csrf_token %}
+<p>One criterion per line, up to ten. Match each line with its expected outcome. Optional keys such as [total] keep criteria identifiable across edits.</p>
+<details><summary>Examples</summary><pre>[cart] Keep one notebook after reload
+[total] Set quantity to 3
+[details] click details</pre>Expected<pre>One notebook
+Total $15
+text description=Notebook · ruled paper</pre>Chain actions with → written as <code>-&gt;</code>. Separate checks with a semicolon.</details>
 <label>Requirement <textarea name="text" required>{{ latest.text }}</textarea></label>
-<label>Expected <input name="expected" required value="{{ latest.criterion_set.first.expected }}"></label>
+<label>Expected <textarea name="expected">{{ expectations }}</textarea></label>
 <button>Save revision</button></form>
 <form method="post">{% csrf_token %}<button name="demo">Import demo results</button></form>
 {% endif %}

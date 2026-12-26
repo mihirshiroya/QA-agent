@@ -11,7 +11,6 @@ from django.utils.timezone import now
 from .jobs import update
 from .local import prepare
 from .models import (
-    CaseRevision,
     Criterion,
     Membership,
     Outbox,
@@ -56,21 +55,20 @@ def api(request: HttpRequest, pk: int, action: str = "detail") -> HttpResponse:
         )
         if not rev:
             return HttpResponse(status=409)
-        case = (
-            CaseRevision.objects.filter(
-                pk=run.snapshot.get("case"), criterion__revision=rev
-            ).first()
-            if action == "rerun"
-            else prepare(rev, str(uuid4()))
+        cases = (
+            prepare(rev)
+            if action == "create"
+            else run.snapshot.get("cases", [run.snapshot.get("case")])
         )
         snapshot = {
-            "case": case.pk if case else None,
+            "case": cases[0],
+            "cases": cases,
             "criteria": list(
                 Criterion.objects.filter(revision=rev).values_list("pk", flat=True)
             ),
             "fixture_version": "store-v1",
-            "model": "fixture-v1",
-            "prompt": "cart-v1",
+            "model": "structured-v2",
+            "prompt": "workflow-v2",
             "fixture": str(uuid4()),
             "build": "local",
             "browser_image_digest": None,
@@ -78,7 +76,8 @@ def api(request: HttpRequest, pk: int, action: str = "detail") -> HttpResponse:
         if action == "rerun":
             snapshot = {
                 **run.snapshot,
-                "case": run.snapshot.get("case") or (case.pk if case else None),
+                "case": cases[0],
+                "cases": cases,
                 "fixture": str(uuid4()),
                 "parent": pk,
                 "build": "local",

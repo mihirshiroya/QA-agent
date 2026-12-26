@@ -83,14 +83,14 @@
   - [x] 10.5 Add the model adapter with a fake provider; use vision only for ambiguous masked screens.
   - Real Chromium found all three routes and cart edges, skipped the injected link and forms, and left the cart empty. Chromium also verified modal open and close, populated cart, budget enforcement, and rejection of an invented vision suggestion. The offline vision adapter abstains and flags ambiguous screens for review.
 
-- [ ] **Step 11: Planning, compiling and the agent graph (Q03, Q04, Q05)**
-  - [ ] 11.1 Split requirements into identified criteria; block vague ones and name the missing input.
+- [x] **Step 11: Planning, compiling and the agent graph (Q03, Q04, Q05)**
+  - [x] 11.1 Split requirements into identified criteria; block vague ones and name the missing input.
   - [x] 11.2 Define a strict Pydantic plan schema: criterion IDs, fixture, preconditions, actions, observed control IDs, typed assertions.
   - [x] 11.3 Validate plans; reject unknown fields or ops, missing checks, unseen targets and forbidden writes. One correction, then Blocked.
   - [x] 11.4 Compile with fixed templates and safely serialized data; export script, fixture manifest and pinned dependencies. Edits create a new revision.
-  - [ ] 11.5 Build the LangGraph flow with checkpoints by run ID and recorded model and prompt versions.
+  - [x] 11.5 Build the LangGraph flow with checkpoints by run ID and recorded model and prompt versions.
   - [x] 11.6 Build the test designer: screen map, criteria, cases, code, blocked reasons.
-  - Reference plan passed with four artifacts. Unsupported wording blocks. LangGraph validation uses in-memory checkpoints and a deterministic provider. No broad requirement parser.
+  - Local LangGraph execution supports structured action sequences, multiple criteria, dynamic target resolution, pinned reruns and SQLite checkpoints. Tests cover mixed verdicts, replay without replanning and recovery after collection. The queued notebook run and exported script passed independently.
 
 - [x] **Step 12: Diagnosis, coverage and reports (Q08, Q09) — local reference case**
   - [x] 12.1 Compute verdicts before any diagnosis call.

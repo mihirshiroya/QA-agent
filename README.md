@@ -3,7 +3,7 @@
 Run a repeatable notebook-cart check against a disposable Django store.
 Inspect expected and observed values, download private evidence, approve
 a visual baseline, and review issues. Only the local fixture is enabled.
-The planner recognizes a narrow set of notebook requirements.
+Plan up to ten [independent criteria](docs/planning.md) from store intents or ordered actions and explicit checks.
 
 ## Run the demo
 
@@ -26,7 +26,7 @@ coverage metrics. To own a project in the UI, create a local account with
 2. Sign in and open a project, then **Requirements and run history**.
    Save “Keep one notebook after reload” and expected “One notebook”.
    Click **Run latest revision**. The worker uses a fresh in-memory database.
-   Unsupported inputs such as “cart works” are blocked.
+   Unsupported inputs such as “cart works” are blocked. See the [workflow examples](docs/planning.md) for filtering, checkout, dialogs and multi-step tests.
 3. Open the run. Inspect both checks before and after reload. Review the
    screenshot, video, JSON assertion trace and candidate image. The visual
    review is separate from the functional verdict. Owners approve baselines.

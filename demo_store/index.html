@@ -6,7 +6,7 @@ article{background:white;padding:2rem;border:1px solid #deded6;border-radius:14p
 button,input{font:inherit;padding:.6rem;border:1px solid #385849;border-radius:6px}
 button{color:white;background:#185644;cursor:pointer}a{color:#185644}
 </style>
-<nav><b>Fieldnotes</b><a data-testid="catalog" href="/">Catalog</a><a data-testid="cart" href="/cart/">Cart</a>{{ user|default:"" }}</nav>
+<nav><b>Fieldnotes</b><a data-testid="catalog" href="/">Catalog</a><a data-testid="cart" href="/cart/">Cart</a><span data-testid="account">{{ user|default:"" }}</span></nav>
 <div role="status" data-testid="notice">{{ notice }}</div>
 {% if cart %}
 <h1>Your cart</h1>

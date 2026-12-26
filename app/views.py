@@ -17,6 +17,8 @@ from django.urls import path
 from django.utils.timezone import now
 from django.views.static import serve
 
+from agent.criteria import split
+
 from .designer import designer
 from .evidence import download, link
 from .github import repository
@@ -105,18 +107,29 @@ def history(request: HttpRequest, pk: int) -> HttpResponse:
             import_demo(member.project)
         else:
             text = request.POST.get("text", "").strip()
-            expected = request.POST.get("expected", "").strip()
-            if not text or not expected:
-                return HttpResponseBadRequest()
+            expected = request.POST.get("expected", "")
+            try:
+                lines = split(text, expected)
+            except ValueError as exc:
+                return HttpResponseBadRequest(str(exc))
             rev = RequirementRevision.objects.create(project=member.project, text=text)
-            Criterion.objects.create(revision=rev, key="cart", expected=expected)
+            for line in lines:
+                Criterion.objects.create(
+                    revision=rev, key=line.key, expected=line.expected
+                )
         return redirect("history", pk=pk)
+    latest = RequirementRevision.objects.filter(project_id=pk).last()
     return render(
         request,
         "history.html",
         {
             "runs": Run.objects.filter(revision__project_id=pk).order_by("-id"),
-            "latest": RequirementRevision.objects.filter(project_id=pk).last(),
+            "latest": latest,
+            "expectations": "\n".join(
+                Criterion.objects.filter(revision=latest)
+                .order_by("pk")
+                .values_list("expected", flat=True)
+            ),
             "member": member,
         },
     )

@@ -20,7 +20,9 @@ queue.conf.update(
 def update(run: Run, state: str, message: str) -> None:
     run.status = state
     run.save(update_fields=["status"])
-    Attempt.objects.filter(run=run).update(status=state)
+    Attempt.objects.filter(run=run, status__in=["Running", "Queued"]).update(
+        status=state
+    )
     RunEvent.objects.create(run=run, data={"status": state, "step": message})
 
 
@@ -36,12 +38,14 @@ def claim(pk: int) -> int | None:
         update(
             run,
             "Blocked",
-            "Specify one Notebook after reload and expected quantity one",
+            "No pinned case available or target not approved",
         )
         return None
     attempt = Attempt.objects.create(
         run=run, case_id=run.snapshot["case"], status="Running"
     )
+    for case_id in run.snapshot.get("cases", [])[1:]:
+        Attempt.objects.create(run=run, case_id=case_id, status="Queued")
     heartbeat(pk)
     update(run, "Running", "Starting fresh demo fixture")
     return int(attempt.pk)
@@ -55,10 +59,11 @@ def heartbeat(pk: int) -> None:
 def finish(pk: int, status: str, message: str, steps: list[dict[str, Any]]) -> None:
     run = Run.objects.select_for_update().get(pk=pk)
     if run.status == "Running":
-        attempt = Attempt.objects.get(run=run)
-        StepResult.objects.bulk_create(
-            [StepResult(attempt=attempt, data=s) for s in steps]
-        )
+        if steps:
+            attempt = Attempt.objects.get(run=run)
+            StepResult.objects.bulk_create(
+                [StepResult(attempt=attempt, data=s) for s in steps]
+            )
         update(run, status, message)
 
 
@@ -91,7 +96,14 @@ def dispatch() -> None:
                 run.status == "Running"
                 and Outbox.objects.filter(run=run, lease__lt=now()).exists()
             ):
-                update(run, "Error", "Interrupted. Rerun with fresh fixture.")
+                attempts = Attempt.objects.filter(run=run)
+                if (
+                    attempts.exists()
+                    and not attempts.filter(status__in=["Queued", "Running"]).exists()
+                ):
+                    local_run(pk)
+                else:
+                    update(run, "Error", "Interrupted. Rerun with fresh fixture.")
     for row in Outbox.objects.filter(sent=False, run__status="Queued"):
         queue.send_task("qa.execute", args=[row.run.pk])
         Outbox.objects.filter(pk=row.pk).update(sent=True)

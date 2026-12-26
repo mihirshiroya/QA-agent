@@ -237,3 +237,78 @@ class Access(TestCase):
         ):
             execute(pk)
         self.assertEqual(Run.objects.get(pk=pk).status, "Error")
+
+    def test_multiple_criteria(self) -> None:
+        from unittest.mock import patch
+
+        from django.utils.timezone import now
+
+        from .evidence import purge
+        from .jobs import execute
+        from .models import Artifact, Attempt, Run
+
+        self.client.post(
+            self.url + "history/",
+            {
+                "text": "[sum] Set quantity to 3\n[wrong] Set quantity to 2\n"
+                "[vague] Cart works",
+                "expected": "Total $15\nTotal $11\nOne notebook",
+            },
+        )
+        pk = self.client.post(
+            f"/api/projects/{self.project.pk}/runs", {"key": "mixed"}
+        ).json()["id"]
+        with patch.dict("os.environ", QA_LOCAL_DEMO="1"):
+            execute(pk)
+        run = Run.objects.get(pk=pk)
+        self.assertEqual(run.status, "Fail")
+        self.assertEqual(
+            list(
+                Attempt.objects.filter(run=run)
+                .order_by("pk")
+                .values_list("status", flat=True)
+            ),
+            ["Pass", "Fail", "Blocked"],
+        )
+        report = self.client.get(f"/api/runs/{pk}/report").json()
+        self.assertAlmostEqual(report["coverage"]["verified"], 100 / 3)
+        self.assertAlmostEqual(report["coverage"]["planned"], 200 / 3)
+        self.assertContains(self.client.get(f"/runs/{pk}/designer/"), "Name the action")
+        again = self.client.post(f"/api/runs/{pk}/rerun", {"key": "again"}).json()["id"]
+        with (
+            patch.dict("os.environ", QA_LOCAL_DEMO="1"),
+            patch("app.local.interpret", side_effect=AssertionError("replanned")),
+        ):
+            execute(again)
+        retry = Run.objects.get(pk=again)
+        self.assertEqual(run.snapshot["cases"], retry.snapshot["cases"])
+        self.assertEqual(retry.status, "Fail")
+        Artifact.objects.update(expires=now())
+        purge()
+
+    def test_resume_after_collection(self) -> None:
+        from unittest.mock import patch
+
+        from .jobs import claim
+        from .local import Workflow, perform
+        from .models import Run
+
+        self.client.post(self.url + "history/", {"text": "Cart works", "expected": ""})
+        pk = self.client.post(
+            f"/api/projects/{self.project.pk}/runs", {"key": "checkpoint"}
+        ).json()["id"]
+        self.assertIsNotNone(claim(pk))
+        with (
+            patch("app.local.inspect_fixture", return_value=({"screens": {}}, b"")),
+            patch.object(
+                Workflow, "diagnose", side_effect=RuntimeError("simulated interruption")
+            ),
+            self.assertRaises(RuntimeError),
+        ):
+            perform(pk)
+        with patch.object(
+            Workflow, "execute", side_effect=AssertionError("repeated actions")
+        ):
+            perform(pk)
+        self.assertEqual(Run.objects.get(pk=pk).status, "Blocked")
+        self.assertContains(self.client.get(f"/runs/{pk}/"), "Supply an expected value")

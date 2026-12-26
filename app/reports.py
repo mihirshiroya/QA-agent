@@ -62,27 +62,42 @@ def report_data(run: Run) -> dict[str, Any]:
             for s in StepResult.objects.filter(attempt__in=attempts).order_by("pk")
         ]
         failed.extend(s["id"] for s in steps if not s["passed"])
+        cases = CaseRevision.objects.filter(
+            criterion=criterion,
+            pk__in=run.snapshot.get("cases", [run.snapshot.get("case")]),
+        ).exclude(compiler_version="pending")
         planned = (
-            attempts.exists()
-            or CaseRevision.objects.filter(
-                pk=run.snapshot.get("case"), criterion=criterion
-            ).exists()
+            attempts.exclude(case__compiler_version="pending").exists()
+            or cases.exists()
         )
-        checks = {
-            (s["phase"], s["target"])
-            for s in steps
-            if s["passed"] and s["actual"] == s["expected"]
-        }
-        verified = (
-            run.status == "Pass"
-            and len(steps) == 4
-            and checks
-            == {
-                (phase, target)
-                for phase in ("add", "reload")
-                for target in ("product", "Quantity")
-            }
-        )
+        case = cases.first()
+        if case and case.compiler_version == "workflow-v2":
+            checks = [
+                (i, op["target"], op["expected"])
+                for i, op in enumerate(case.plan["steps"])
+                if "expected" in op
+            ]
+            verified = (
+                bool(checks)
+                and attempts.filter(status="Pass").exists()
+                and checks == [(s["index"], s["target"], s["expected"]) for s in steps]
+                and all(s["passed"] and s["expected"] == s["actual"] for s in steps)
+            )
+        else:
+            verified = (
+                run.status == "Pass"
+                and len(steps) == 4
+                and {
+                    (s["phase"], s["target"])
+                    for s in steps
+                    if s["passed"] and s["actual"] == s["expected"]
+                }
+                == {
+                    (phase, target)
+                    for phase in ("add", "reload")
+                    for target in ("product", "Quantity")
+                }
+            )
         rows.append(
             dict(
                 key=criterion.key,

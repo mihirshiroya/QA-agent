@@ -1,0 +1,293 @@
+{
+  "provider": "fixture-v1",
+  "cost_usd": 0,
+  "chromium": "156.0.8078.79",
+  "trials": [
+    {
+      "variant": "clean",
+      "checks": {
+        "login": true,
+        "filters": true,
+        "add": true,
+        "lost": true,
+        "invalid": true,
+        "quantity": true,
+        "total": true,
+        "removal": true,
+        "validation": true,
+        "confirmation": true
+      },
+      "seconds": 2.634,
+      "denied": []
+    },
+    {
+      "variant": "clean",
+      "checks": {
+        "login": true,
+        "filters": true,
+        "add": true,
+        "lost": true,
+        "invalid": true,
+        "quantity": true,
+        "total": true,
+        "removal": true,
+        "validation": true,
+        "confirmation": true
+      },
+      "seconds": 2.484,
+      "denied": []
+    },
+    {
+      "variant": "clean",
+      "checks": {
+        "login": true,
+        "filters": true,
+        "add": true,
+        "lost": true,
+        "invalid": true,
+        "quantity": true,
+        "total": true,
+        "removal": true,
+        "validation": true,
+        "confirmation": true
+      },
+      "seconds": 2.417,
+      "denied": []
+    },
+    {
+      "variant": "clean",
+      "checks": {
+        "login": true,
+        "filters": true,
+        "add": true,
+        "lost": true,
+        "invalid": true,
+        "quantity": true,
+        "total": true,
+        "removal": true,
+        "validation": true,
+        "confirmation": true
+      },
+      "seconds": 2.069,
+      "denied": []
+    },
+    {
+      "variant": "clean",
+      "checks": {
+        "login": true,
+        "filters": true,
+        "add": true,
+        "lost": true,
+        "invalid": true,
+        "quantity": true,
+        "total": true,
+        "removal": true,
+        "validation": true,
+        "confirmation": true
+      },
+      "seconds": 3.404,
+      "denied": []
+    },
+    {
+      "variant": "clean",
+      "checks": {
+        "login": true,
+        "filters": true,
+        "add": true,
+        "lost": true,
+        "invalid": true,
+        "quantity": true,
+        "total": true,
+        "removal": true,
+        "validation": true,
+        "confirmation": true
+      },
+      "seconds": 2.495,
+      "denied": []
+    },
+    {
+      "variant": "clean",
+      "checks": {
+        "login": true,
+        "filters": true,
+        "add": true,
+        "lost": true,
+        "invalid": true,
+        "quantity": true,
+        "total": true,
+        "removal": true,
+        "validation": true,
+        "confirmation": true
+      },
+      "seconds": 2.394,
+      "denied": []
+    },
+    {
+      "variant": "clean",
+      "checks": {
+        "login": true,
+        "filters": true,
+        "add": true,
+        "lost": true,
+        "invalid": true,
+        "quantity": true,
+        "total": true,
+        "removal": true,
+        "validation": true,
+        "confirmation": true
+      },
+      "seconds": 2.572,
+      "denied": []
+    },
+    {
+      "variant": "clean",
+      "checks": {
+        "login": true,
+        "filters": true,
+        "add": true,
+        "lost": true,
+        "invalid": true,
+        "quantity": true,
+        "total": true,
+        "removal": true,
+        "validation": true,
+        "confirmation": true
+      },
+      "seconds": 2.303,
+      "denied": []
+    },
+    {
+      "variant": "clean",
+      "checks": {
+        "login": true,
+        "filters": true,
+        "add": true,
+        "lost": true,
+        "invalid": true,
+        "quantity": true,
+        "total": true,
+        "removal": true,
+        "validation": true,
+        "confirmation": true
+      },
+      "seconds": 1.862,
+      "denied": []
+    },
+    {
+      "variant": "lost",
+      "checks": {
+        "login": true,
+        "filters": true,
+        "add": true,
+        "lost": false,
+        "invalid": true,
+        "quantity": true,
+        "total": true,
+        "removal": true,
+        "validation": true,
+        "confirmation": true
+      },
+      "seconds": 2.121,
+      "denied": []
+    },
+    {
+      "variant": "filters",
+      "checks": {
+        "login": true,
+        "filters": false,
+        "add": true,
+        "lost": true,
+        "invalid": true,
+        "quantity": true,
+        "total": true,
+        "removal": true,
+        "validation": true,
+        "confirmation": true
+      },
+      "seconds": 2.132,
+      "denied": []
+    },
+    {
+      "variant": "total",
+      "checks": {
+        "login": true,
+        "filters": true,
+        "add": true,
+        "lost": true,
+        "invalid": true,
+        "quantity": true,
+        "total": false,
+        "removal": true,
+        "validation": true,
+        "confirmation": true
+      },
+      "seconds": 1.994,
+      "denied": []
+    },
+    {
+      "variant": "removal",
+      "checks": {
+        "login": true,
+        "filters": true,
+        "add": true,
+        "lost": true,
+        "invalid": true,
+        "quantity": true,
+        "total": true,
+        "removal": false,
+        "validation": true,
+        "confirmation": true
+      },
+      "seconds": 2.609,
+      "denied": []
+    },
+    {
+      "variant": "validation",
+      "checks": {
+        "login": true,
+        "filters": true,
+        "add": true,
+        "lost": true,
+        "invalid": true,
+        "quantity": true,
+        "total": true,
+        "removal": true,
+        "validation": false,
+        "confirmation": true
+      },
+      "seconds": 2.04,
+      "denied": []
+    }
+  ],
+  "misses": [],
+  "false_alerts": [],
+  "visuals": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0,
+    "5": 0.0,
+    "6": 0.0,
+    "7": 0.0,
+    "8": 0.0,
+    "9": 0.0,
+    "clip": 0.05263987391646966,
+    "price": 0.003053585500394011
+  },
+  "threshold": 0.001,
+  "warm_seconds": [
+    1.123,
+    0.673,
+    0.644,
+    1.21,
+    0.925,
+    1.449,
+    0.69,
+    0.731,
+    0.613,
+    0.606
+  ],
+  "p50": 0.7104999999999999,
+  "p95": 1.449
+}
