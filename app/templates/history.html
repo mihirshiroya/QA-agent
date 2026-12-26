@@ -1,0 +1,9 @@
+<a href="/">Projects</a><h1>Requirements</h1>
+{% if member.role != "viewer" %}
+<form method="post">{% csrf_token %}
+<label>Requirement <textarea name="text" required>{{ latest.text }}</textarea></label>
+<label>Expected <input name="expected" required value="{{ latest.criterion_set.first.expected }}"></label>
+<button>Save revision</button></form>
+<form method="post">{% csrf_token %}<button name="demo">Import demo results</button></form>
+{% endif %}
+<h2>Runs</h2>{% for run in runs %}<p><a href="{% url 'report' run.id %}">#{{ run.id }} · {{ run.snapshot.build }} · {{ run.status }}</a></p>{% empty %}No runs yet{% endfor %}

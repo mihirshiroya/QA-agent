@@ -42,3 +42,18 @@ class Access(TestCase):
                 404 if role == "outsider" else 403,
             )
         self.assertEqual(Membership.objects.get(user=self.owner).role, "owner")
+
+    def test_history(self) -> None:
+        from .models import Run
+
+        url = self.url + "history/"
+        self.client.post(url, {"demo": "yes"})
+        self.assertEqual(Run.objects.count(), 4)
+        report = f"/runs/{Run.objects.get(status='Fail').pk}/"
+        original = self.client.get(report)
+        self.assertContains(original, "Notebook")
+        self.client.post(url, {"text": "Changed", "expected": "Two"})
+        self.assertContains(self.client.get(url), "Changed")
+        self.assertEqual(original.content, self.client.get(report).content)
+        self.client.force_login(User.objects.create(username="other"))
+        self.assertEqual(self.client.get(report).status_code, 404)

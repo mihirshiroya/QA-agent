@@ -78,3 +78,52 @@ urlpatterns = [
     path("accounts/login/", LoginView.as_view()),
     path("projects/<int:pk>/", detail, name="project"),
 ]
+
+
+@login_required
+@transaction.atomic
+def history(request: HttpRequest, pk: int) -> HttpResponse:
+    from .history import import_demo
+    from .models import Criterion, RequirementRevision, Run
+
+    member = get_object_or_404(Membership, user=request.user, project_id=pk)
+    if request.method == "POST":
+        if member.role not in ("owner", "editor"):
+            return HttpResponseForbidden()
+        if "demo" in request.POST:
+            import_demo(member.project)
+        else:
+            text = request.POST.get("text", "").strip()
+            expected = request.POST.get("expected", "").strip()
+            if not text or not expected:
+                return HttpResponseBadRequest()
+            rev = RequirementRevision.objects.create(project=member.project, text=text)
+            Criterion.objects.create(revision=rev, key="cart", expected=expected)
+        return redirect("history", pk=pk)
+    return render(
+        request,
+        "history.html",
+        {
+            "runs": Run.objects.filter(revision__project_id=pk).order_by("-id"),
+            "latest": RequirementRevision.objects.filter(project_id=pk).last(),
+            "member": member,
+        },
+    )
+
+
+@login_required
+def report(request: HttpRequest, pk: int) -> HttpResponse:
+    from .models import Run
+
+    run = get_object_or_404(
+        Run, pk=pk, revision__project__membership__user=request.user
+    )
+    return render(request, "report.html", {"run": run})
+
+
+urlpatterns.extend(
+    [
+        path("projects/<int:pk>/history/", history, name="history"),
+        path("runs/<int:pk>/", report, name="report"),
+    ]
+)

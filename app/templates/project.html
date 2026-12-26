@@ -3,3 +3,4 @@
 <form method="post">{% csrf_token %}<label>Username <input name="user"></label>
 <select name="role"><option>viewer</option><option>editor</option></select><button>Set role</button></form>
 {% endif %}
+<a href="{% url "history" member.project_id %}">Requirements and run history</a>

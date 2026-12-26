@@ -33,12 +33,13 @@
   - [x] 04.4 Test that another project's user cannot read by guessing IDs.
   - Django PostgreSQL access tests cover the local origin allowlist, three roles and outsider 404s. External verification is not enabled.
 
-- [ ] **Step 05: Test history data model (Q06, part)**
-  - [ ] 05.1 Add RequirementRevision and Criterion (stable key, expected outcome, priority).
-  - [ ] 05.2 Add CaseRevision mapped to Criterion with assertion ID, plan JSON, script hash and compiler version.
-  - [ ] 05.3 Add Run, Attempt and StepResult, plus a run snapshot of criteria IDs, build, fixture version and browser image digest.
-  - [ ] 05.4 Add Artifact, Baseline, Issue, RunEvent and AuditEvent.
-  - [ ] 05.5 Add requirement entry, run list and run detail pages; import the Step 03 results.
+- [x] **Step 05: Test history data model (Q06, part)**
+  - [x] 05.1 Add RequirementRevision and Criterion (stable key, expected outcome, priority).
+  - [x] 05.2 Add CaseRevision mapped to Criterion with assertion ID, plan JSON, script hash and compiler version.
+  - [x] 05.3 Add Run, Attempt and StepResult, plus a run snapshot of criteria IDs, build, fixture version and browser image digest.
+  - [x] 05.4 Add Artifact, Baseline, Issue, RunEvent and AuditEvent.
+  - [x] 05.5 Add requirement entry, run list and run detail pages; import the Step 03 results.
+  - PostgreSQL migration and history tests passed. Four browser results imported, original report unchanged after revision. Host Chromium has no container digest.
 
 - [ ] **Step 06: Contracts, verdicts and metrics**
   - [ ] 06.1 Define versioned job, event and result schemas in contracts/.
