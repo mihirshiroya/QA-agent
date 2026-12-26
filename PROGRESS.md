@@ -1,0 +1,106 @@
+# Autonomous QA Agent
+
+
+- [ ] **Step 01: Repository and tooling**
+  - [ ] 01.1 Create the folder layout above and initialize git.
+  - [ ] 01.2 Set up Python with pinned dependencies and a lock file.
+  - [ ] 01.3 Add Docker Compose for PostgreSQL, Redis and MinIO, with health checks.
+  - [ ] 01.4 Add linting, type checks, pytest and a CI workflow.
+  - [ ] 01.5 Add .env.example without real secrets, a .gitignore and short setup instructions.
+
+- [ ] **Step 02: Demo store (ground truth)**
+  - [ ] 02.1 Build catalog, cart, sign-in and checkout simulation with accessible names and test IDs.
+  - [ ] 02.2 Add a reset command, seeded accounts, isolated fixture IDs and a build identifier.
+  - [ ] 02.3 Write ten criteria with expected values: sign-in, invalid input, catalog filters, cart addition, quantity change, persistence, removal, totals, required shipping fields, order confirmation.
+  - [ ] 02.4 Add five independent defect switches: lost cart, wrong totals, broken removal, ignored filters, missing validation.
+  - [ ] 02.5 Add two visual variants: clipped button and misaligned price.
+  - [ ] 02.6 Keep switches and answer keys where the agent cannot read them.
+
+- [ ] **Step 03: Prove browser verification**
+  - [ ] 03.1 Write a Playwright test: add a notebook, check product and quantity one, reload, check both again.
+  - [ ] 03.2 Use role, label and test ID locators with waiting assertions, never fixed sleeps.
+  - [ ] 03.3 Record step times, expected, actual, screenshots, trace and video (close the context before collecting video).
+  - [ ] 03.4 Make browser or fixture failures report Error, not Fail.
+  - [ ] 03.5 Run clean, faulty and repaired builds; save three result files and the script hash.
+
+- [ ] **Step 04: Projects, roles and access (Q01)**
+  - [ ] 04.1 Configure Django auth with owner, editor and viewer roles.
+  - [ ] 04.2 Add project setup with verified origin (D2), fixture references and secret references.
+  - [ ] 04.3 Scope every query and view by membership.
+  - [ ] 04.4 Test that another project's user cannot read by guessing IDs.
+
+- [ ] **Step 05: Test history data model (Q06, part)**
+  - [ ] 05.1 Add RequirementRevision and Criterion (stable key, expected outcome, priority).
+  - [ ] 05.2 Add CaseRevision mapped to Criterion with assertion ID, plan JSON, script hash and compiler version.
+  - [ ] 05.3 Add Run, Attempt and StepResult, plus a run snapshot of criteria IDs, build, fixture version and browser image digest.
+  - [ ] 05.4 Add Artifact, Baseline, Issue, RunEvent and AuditEvent.
+  - [ ] 05.5 Add requirement entry, run list and run detail pages; import the Step 03 results.
+
+- [ ] **Step 06: Contracts, verdicts and metrics**
+  - [ ] 06.1 Define versioned job, event and result schemas in contracts/.
+  - [ ] 06.2 Implement statuses: Pass, Fail, Error, Blocked, Cancelled, Skipped, Flaky, Needs review.
+  - [ ] 06.3 Implement run status rules (D4). Fail then passing retry = Flaky. Missing visual baseline = Needs review.
+  - [ ] 06.4 Implement Planned, Exercised and Verified over the frozen criteria; N/A when the total is zero.
+  - [ ] 06.5 Table-driven tests: empty suite, partial run, duplicate mappings, mixed retries.
+
+- [ ] **Step 07: Isolated runner**
+  - [ ] 07.1 Wrap the harness in FastAPI: POST /internal/jobs, GET and DELETE /internal/jobs/{id}.
+  - [ ] 07.2 Verify signature, expiry and scope; accept a known test ID only.
+  - [ ] 07.3 Run each job in a disposable non-root sandboxed container managed by a trusted supervisor.
+  - [ ] 07.4 Enforce CPU, memory and time limits.
+  - [ ] 07.5 Enforce egress rules covering redirects, subresources, internal services and metadata endpoints.
+  - [ ] 07.6 Separate the control channel from the browser network.
+
+- [ ] **Step 08: Queue, APIs and live dashboard (Q05, Q06)**
+  - [ ] 08.1 Create Run and outbox record in one transaction; dispatch to Celery with IDs only.
+  - [ ] 08.2 Use a unique job key and claim attempts atomically.
+  - [ ] 08.3 Add POST /api/projects/{id}/runs (idempotency key, 202), GET /api/runs/{id}, /events?after=N, POST /cancel and /rerun.
+  - [ ] 08.4 Add heartbeats and lease expiry; mark lost attempts interrupted and require a fresh fixture before repeating writes.
+  - [ ] 08.5 Build the HTMX dashboard, polling every 2 s: counts, elapsed time, current step, build filter, cancel.
+
+- [ ] **Step 09: Evidence and retention (Q07)**
+  - [ ] 09.1 Upload screenshots, video and trace with digest, scope and expiry.
+  - [ ] 09.2 Serve them through short-lived authorized links.
+  - [ ] 09.3 Suppress capture around sensitive steps and discard what cannot be safely kept.
+  - [ ] 09.4 Show expected, actual, failing locator and timeline; label missing or expired artifacts.
+  - [ ] 09.5 Add scheduled deletion and a seeded-secret leak test.
+
+- [ ] **Step 10: Screen and workflow discovery (Q02)**
+  - [ ] 10.1 Crawl breadth-first; deduplicate by route plus visible control signature; keep dialogs and states.
+  - [ ] 10.2 Collect roles, names, stable IDs, form constraints and masked screenshots.
+  - [ ] 10.3 Store edges: source screen, action, destination.
+  - [ ] 10.4 Enforce read-only default, write policy, host checks, budgets and a skip log.
+  - [ ] 10.5 Add the model adapter with a fake provider; use vision only for ambiguous masked screens.
+
+- [ ] **Step 11: Planning, compiling and the agent graph (Q03, Q04, Q05)**
+  - [ ] 11.1 Split requirements into identified criteria; block vague ones and name the missing input.
+  - [ ] 11.2 Define a strict Pydantic plan schema: criterion IDs, fixture, preconditions, actions, observed control IDs, typed assertions.
+  - [ ] 11.3 Validate plans; reject unknown fields or ops, missing checks, unseen targets and forbidden writes. One correction, then Blocked.
+  - [ ] 11.4 Compile with fixed templates and safely serialized data; export script, fixture manifest and pinned dependencies. Edits create a new revision.
+  - [ ] 11.5 Build the LangGraph flow with checkpoints by run ID and recorded model and prompt versions.
+  - [ ] 11.6 Build the test designer: screen map, criteria, cases, code, blocked reasons.
+
+- [ ] **Step 12: Diagnosis, coverage and reports (Q08, Q09). Completes P0**
+  - [ ] 12.1 Compute verdicts before any diagnosis call.
+  - [ ] 12.2 Send only a sanitized summary; require category (product, test, data, infrastructure, unknown), cited step IDs, cause, check and uncertainty.
+  - [ ] 12.3 Reject invented evidence IDs; fall back to fixed text if the model fails.
+  - [ ] 12.4 Build the criterion matrix, HTML report and versioned GET /api/runs/{id}/report.
+  - [ ] 12.5 Show gaps, failed and untested criteria first, history, timing and expiry.
+
+- [ ] **Step 13: Visual regression (Q10)**
+  - [ ] 13.1 Pin viewport, fonts, image, timezone, locale and data; disable transitions; mask approved regions.
+  - [ ] 13.2 Compare PNGs deterministically; start at 0.1% changed pixels, record the threshold, flag size changes.
+  - [ ] 13.3 Build baseline / candidate / diff view.
+  - [ ] 13.4 Require reviewer approval with history; keep baselines until replaced.
+
+- [ ] **Step 14: Issues and GitHub (Q11, Q12)**
+  - [ ] 14.1 Fingerprint by project, criterion, assertion and category; reviewer confirms matches.
+  - [ ] 14.2 Add prefilled issues with severity, owner, steps and evidence.
+  - [ ] 14.3 Open → In progress → Ready for retest → Verified, with reopen and reasoned dismissal.
+  - [ ] 14.4 Require a passing rerun of the affected revision to verify.
+  - [ ] 14.5 Add read-only GitHub App: repository picker, branch to commit, short-lived tokens, disconnect.
+  - [ ] 14.6 Label a commit "selected" unless trusted build metadata verifies it.
+
+- [ ] **Step 15: Evaluate and package**
+  - [ ] 15.1 Run the benchmark from clean fixtures; save outcomes, model versions, cost, p50 and p95, misses and false alerts.
+  - [ ] 15.2 Test worker loss, Redis restart, storage failure, model timeout, redaction, cross-project access, expiry and database restore.
