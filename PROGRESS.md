@@ -51,7 +51,8 @@
 
 - [ ] **Step 07: Isolated runner**
   - [ ] 07.1 Wrap the harness in FastAPI: POST /internal/jobs, GET and DELETE /internal/jobs/{id}.
-  - [ ] 07.2 Verify signature, expiry and scope; accept a known test ID only.
+  - [x] 07.2 Verify signature, expiry and scope; accept a known test ID only.
+  - tests/test_api.py covers signed POST, GET and DELETE using a recorder. Without a supervisor the API returns 503. sh infra/check-runner-host.sh observed 4 CPUs and 32 GiB instead of 0.5 CPU and 128 MiB. No staging execution.
   - [ ] 07.3 Run each job in a disposable non-root sandboxed container managed by a trusted supervisor.
   - [ ] 07.4 Enforce CPU, memory and time limits.
   - [ ] 07.5 Enforce egress rules covering redirects, subresources, internal services and metadata endpoints.

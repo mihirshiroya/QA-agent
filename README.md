@@ -1,6 +1,8 @@
 # Autonomous QA Agent
 
-Step 01 provides development infrastructure. See [progress](PROGRESS.md)
-for the implementation checklist and [setup](docs/setup.md) for details.
+Run the [local demo store and Chromium probe](docs/store.md) and inspect
+saved results in the [Django project history](docs/setup.md). Automated
+staging runs are unavailable while runner isolation is unfinished.
+See [progress](PROGRESS.md) for verification notes.
 
 With uv and Docker Compose v2 installed, run `sh infra/check.sh` from this directory.

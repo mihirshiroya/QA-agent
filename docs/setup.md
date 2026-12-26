@@ -13,3 +13,20 @@ development only and receives no updates. Never use production data here.
 Use `docker compose ps` to inspect health, `docker compose down` to stop
 while retaining volumes, and `docker compose up -d --wait` to restart.
 Keep .env with the volumes since PostgreSQL initializes its password once.
+
+## Django development
+
+After checks run `.venv/bin/python manage.py migrate`, then
+`.venv/bin/python manage.py createsuperuser` for a local account.
+Start with `.venv/bin/python manage.py runserver 127.0.0.1:18760 --noreload`.
+Sign in, create a project using the origin in [the store guide](store.md)
+and non-secret reference names, then open history and import demo results.
+Only the local origin is enabled.
+
+## Runner status
+
+Run `sh infra/check-runner-host.sh` to verify that a disposable non-root
+container actually receives its requested cgroup v2 limits. A successful
+check alone does not authorize staging execution. The private API currently
+has no production supervisor. Keep staging disabled until a disposable
+sandbox with network restrictions and job timeouts passes integration tests.
