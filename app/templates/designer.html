@@ -8,6 +8,9 @@
 <details><summary>Python</summary><pre>{{ source }}</pre></details>
 {% else %}No compiled case. The local planner supports one notebook after reload.{% endif %}
 <h2>Discovery and execution</h2>{% for event in events %}<p>{{ event.data.step }}</p>
+{% if event.data.map %}<details><summary>Observed controls and skipped actions</summary>
+{% for state,controls in event.data.map.screens.items %}<h3>{{ state }}</h3>{% for c in controls %}<p>{{ c.role }} · {{ c.name }} <code>{{ c.id }}</code></p>{% endfor %}{% endfor %}
+{% for reason in event.data.map.skipped %}<p>Skipped · {{ reason }}</p>{% endfor %}{% for review in event.data.map.reviews %}<p>Needs review · {{ review.screen }}</p>{% endfor %}</details>{% endif %}
 {% for edge in event.data.map.edges %}<div>{{ edge.0 }} → {{ edge.1 }} → {{ edge.2 }}</div>{% endfor %}{% endfor %}
 
 {% endblock %}

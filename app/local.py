@@ -51,7 +51,13 @@ def perform(pk: int) -> None:
                 locale="en-US",
                 timezone_id="UTC",
             )
-            data = discover(scan, origin, folder)
+            data = discover(
+                scan,
+                origin,
+                folder,
+                interactive=frozenset({"details", "close"}),
+                populate=True,
+            )
             scan.goto(origin)
             candidate = capture(scan)
             scan.close()

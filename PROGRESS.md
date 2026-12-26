@@ -75,13 +75,13 @@
   - [x] 09.5 Add scheduled deletion and a seeded-secret leak test.
   - MinIO round trip, outsider denial, sensitive upload suppression, expiry and purge tested. Raw Playwright archives stay private and are excluded from reports.
 
-- [ ] **Step 10: Screen and workflow discovery (Q02)**
-  - [ ] 10.1 Crawl breadth-first; deduplicate by route plus visible control signature; keep dialogs and states.
+- [x] **Step 10: Screen and workflow discovery (Q02)**
+  - [x] 10.1 Crawl breadth-first; deduplicate by route plus visible control signature; keep dialogs and states.
   - [x] 10.2 Collect roles, names, stable IDs, form constraints and masked screenshots.
   - [x] 10.3 Store edges: source screen, action, destination.
   - [x] 10.4 Enforce read-only default, write policy, host checks, budgets and a skip log.
-  - [ ] 10.5 Add the model adapter with a fake provider; use vision only for ambiguous masked screens.
-  - Real Chromium found all three routes and cart edges, skipped the injected link and forms, and left the cart empty. Dynamic dialog discovery remains open.
+  - [x] 10.5 Add the model adapter with a fake provider; use vision only for ambiguous masked screens.
+  - Real Chromium found all three routes and cart edges, skipped the injected link and forms, and left the cart empty. Chromium also verified modal open and close, populated cart, budget enforcement, and rejection of an invented vision suggestion. The offline vision adapter abstains and flags ambiguous screens for review.
 
 - [ ] **Step 11: Planning, compiling and the agent graph (Q03, Q04, Q05)**
   - [ ] 11.1 Split requirements into identified criteria; block vague ones and name the missing input.

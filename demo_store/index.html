@@ -6,20 +6,23 @@ article{background:white;padding:2rem;border:1px solid #deded6;border-radius:14p
 button,input{font:inherit;padding:.6rem;border:1px solid #385849;border-radius:6px}
 button{color:white;background:#185644;cursor:pointer}a{color:#185644}
 </style>
-<nav><b>Fieldnotes</b><a href="/">Catalog</a><a href="/cart/">Cart</a>{{ user|default:"" }}</nav>
-<div role="status">{{ notice }}</div>
+<nav><b>Fieldnotes</b><a data-testid="catalog" href="/">Catalog</a><a data-testid="cart" href="/cart/">Cart</a>{{ user|default:"" }}</nav>
+<div role="status" data-testid="notice">{{ notice }}</div>
 {% if cart %}
 <h1>Your cart</h1>
 {% if qty %}<article><strong data-testid="product">Notebook</strong>
-<form method="post">{% csrf_token %}<label>Quantity <input size="2" name="qty" value="{{ qty }}"></label>
-<button name="action" value="update">Update</button><button name="action" value="remove">Remove</button></form></article>
+<form method="post">{% csrf_token %}<label>Quantity <input size="2" data-testid="quantity" name="qty" value="{{ qty }}"></label>
+<button name="action" data-testid="update" value="update">Update</button><button name="action" data-testid="remove" value="remove">Remove</button></form></article>
 <p data-testid="total">Total ${{ total }}</p>
-<form method="post">{% csrf_token %}<label>Shipping address <input name="address"></label><button name="action" value="checkout">Place order</button></form>
-{% else %}<p>Cart empty</p>{% endif %}
+<form method="post">{% csrf_token %}<label>Shipping address <input data-testid="address" name="address"></label><button name="action" data-testid="checkout" value="checkout">Place order</button></form>
+{% else %}<p data-testid="empty">Cart empty</p>{% endif %}
 {% else %}
-<h1>Stationery</h1><a href="/?category=paper">Paper only</a>
+<h1>Stationery</h1><a data-testid="paper" href="/?category=paper">Paper only</a>
 <article><strong>Notebook</strong><span data-testid="price" style="position:relative;top:{{ offset }}px">$5</span>
 <form method="post">{% csrf_token %}<button style="width:{{ width }}px;white-space:nowrap;overflow:hidden" name="action" value="add" data-testid="add">Add notebook</button></form></article>
-{% if pen %}<article>Pen · Sold out</article>{% endif %}
-{% if not user %}<form method="post">{% csrf_token %}<label>User <input size="8" name="user"></label><label>Code <input type="password" name="code" size="8"></label><button name="action" value="login">Sign in</button></form>{% endif %}
+{% if pen %}<article data-testid="pen">Pen · Sold out</article>{% endif %}
+<button type="button" data-testid="details" onclick="document.querySelector('dialog').showModal()">Product details</button>
+<dialog aria-label="Product details"><p data-testid="description">Notebook · ruled paper</p>
+<button type="button" data-testid="close" onclick="this.closest('dialog').close()">Close</button></dialog>
+{% if not user %}<form method="post">{% csrf_token %}<label>User <input size="8" data-testid="user" name="user"></label><label>Code <input type="password" data-testid="code" name="code" size="8"></label><button name="action" data-testid="login" value="login">Sign in</button></form>{% endif %}
 {% endif %}<footer>Build {{ build }}</footer></html>

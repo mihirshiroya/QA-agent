@@ -65,3 +65,44 @@ def test_visual() -> None:
                 print(variant, score)
                 assert score >= THRESHOLD
         browser.close()
+
+
+def test_dynamic_states(tmp_path: Path) -> None:
+    from unittest.mock import Mock
+
+    with store() as origin, sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=shutil.which("chromium"))
+        page = browser.new_page(service_workers="block")
+        adapter = Mock(return_value="invented")
+        data = discover(
+            page,
+            origin,
+            tmp_path,
+            interactive=frozenset({"details", "close"}),
+            populate=True,
+            vision=adapter,
+        )
+        adapter.assert_not_called()
+        dialog = next(
+            k
+            for k, v in data["screens"].items()
+            if any(c["role"] == "dialog" for c in v)
+        )
+        assert dialog.startswith("/#")
+        assert [dialog, "close", "/"] in data["edges"]
+        assert any(
+            c["id"] == "quantity"
+            for k, v in data["screens"].items()
+            if k.startswith("/cart/")
+            for c in v
+        )
+        assert len(data["screens"]) < 20
+        page = browser.new_page(service_workers="block")
+        page.add_init_script(
+            "onload=()=>document.body.append(document.createElement('canvas'))"
+        )
+        result = discover(page, origin, tmp_path, limit=1, vision=adapter)
+        adapter.assert_called_once()
+        assert result["reviews"] == [{"screen": "/", "suggestion": None}]
+        assert "screen budget" in result["skipped"]
+        browser.close()
