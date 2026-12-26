@@ -26,11 +26,12 @@
   - [x] 03.5 Run clean, faulty and repaired builds; save three result files and the script hash.
   - docs/results shows Pass, post-reload Fail, Pass and TargetClosedError with identical script hashes.
 
-- [ ] **Step 04: Projects, roles and access (Q01)**
-  - [ ] 04.1 Configure Django auth with owner, editor and viewer roles.
-  - [ ] 04.2 Add project setup with verified origin (D2), fixture references and secret references.
-  - [ ] 04.3 Scope every query and view by membership.
-  - [ ] 04.4 Test that another project's user cannot read by guessing IDs.
+- [x] **Step 04: Projects, roles and access (Q01)**
+  - [x] 04.1 Configure Django auth with owner, editor and viewer roles.
+  - [x] 04.2 Add project setup with verified origin (D2), fixture references and secret references.
+  - [x] 04.3 Scope every query and view by membership.
+  - [x] 04.4 Test that another project's user cannot read by guessing IDs.
+  - Django PostgreSQL access tests cover the local origin allowlist, three roles and outsider 404s. External verification is not enabled.
 
 - [ ] **Step 05: Test history data model (Q06, part)**
   - [ ] 05.1 Add RequirementRevision and Criterion (stable key, expected outcome, priority).

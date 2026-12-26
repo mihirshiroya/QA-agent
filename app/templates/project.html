@@ -1,0 +1,5 @@
+<a href="/">Projects</a><h1>{{ member.project.origin }}</h1>{{ member.role }}
+{% if member.role == "owner" %}
+<form method="post">{% csrf_token %}<label>Username <input name="user"></label>
+<select name="role"><option>viewer</option><option>editor</option></select><button>Set role</button></form>
+{% endif %}
