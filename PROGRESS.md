@@ -68,11 +68,12 @@
   - Django tests exercise idempotency, duplicate claims, event cursor, lease expiry and queued cancellation. Live execution requires the local adapter.
 
 - [ ] **Step 09: Evidence and retention (Q07)**
-  - [ ] 09.1 Upload screenshots, video and trace with digest, scope and expiry.
-  - [ ] 09.2 Serve them through short-lived authorized links.
+  - [x] 09.1 Upload screenshots, video and trace with digest, scope and expiry.
+  - [x] 09.2 Serve them through short-lived authorized links.
   - [ ] 09.3 Suppress capture around sensitive steps and discard what cannot be safely kept.
-  - [ ] 09.4 Show expected, actual, failing locator and timeline; label missing or expired artifacts.
-  - [ ] 09.5 Add scheduled deletion and a seeded-secret leak test.
+  - [x] 09.4 Show expected, actual, failing locator and timeline; label missing or expired artifacts.
+  - [x] 09.5 Add scheduled deletion and a seeded-secret leak test.
+  - MinIO round trip, outsider denial, sensitive upload suppression, expiry and purge tested. Raw Playwright archives stay private and are excluded from reports.
 
 - [ ] **Step 10: Screen and workflow discovery (Q02)**
   - [ ] 10.1 Crawl breadth-first; deduplicate by route plus visible control signature; keep dialogs and states.

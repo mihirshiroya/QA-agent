@@ -93,3 +93,13 @@ def dispatch() -> None:
 
 queue.task(name="qa.execute")(execute)
 queue.task(name="qa.dispatch")(dispatch)
+
+
+def cleanup() -> None:
+    from .evidence import purge
+
+    purge()
+
+
+queue.task(name="qa.purge")(cleanup)
+queue.conf.beat_schedule["purge"] = {"task": "qa.purge", "schedule": 3600.0}

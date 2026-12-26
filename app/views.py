@@ -14,9 +14,11 @@ from django.http import (
 )
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import path
+from django.utils.timezone import now
 from django.views.static import serve
 
-from .models import Membership, Project
+from .evidence import download, link
+from .models import Artifact, Membership, Project
 from .runs import routes
 
 if TYPE_CHECKING:
@@ -122,7 +124,14 @@ def report(request: HttpRequest, pk: int) -> HttpResponse:
     run = get_object_or_404(
         Run, pk=pk, revision__project__membership__user=request.user
     )
-    return render(request, "report.html", {"run": run})
+    items = [
+        (
+            item.object_key.split("/")[-1],
+            link(item, request.user.pk or 0) if item.expires > now() else "",
+        )
+        for item in Artifact.objects.filter(attempt__run=run)
+    ]
+    return render(request, "report.html", {"run": run, "items": items})
 
 
 urlpatterns.extend(
@@ -144,3 +153,4 @@ urlpatterns.append(
         },
     )
 )
+urlpatterns.append(path("evidence/<str:token>", download))

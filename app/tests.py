@@ -83,3 +83,25 @@ class Access(TestCase):
         execute(new)
         self.assertEqual(Run.objects.get(pk=new).status, "Cancelled")
         self.assertFalse(Attempt.objects.filter(run_id=new).exists())
+
+    def test_evidence(self) -> None:
+        from django.utils.timezone import now
+
+        from .evidence import link, purge, save
+        from .models import Artifact, Attempt
+
+        self.client.post(self.url + "history/", {"demo": "yes"})
+        attempt = Attempt.objects.get(status="Fail")
+        self.assertIsNone(save(attempt, "trace.json", b"seeded-secret"))
+        item = save(attempt, "trace.json", b"[]", sensitive=False)
+        assert item
+        url = link(item, self.owner.pk)
+        self.assertEqual(self.client.get(url).content, b"[]")
+        self.client.force_login(User.objects.create(username="stranger"))
+        self.assertEqual(self.client.get(url).status_code, 404)
+        self.client.force_login(self.owner)
+        item.expires = now()
+        item.save()
+        self.assertEqual(self.client.get(url).status_code, 410)
+        purge()
+        self.assertFalse(Artifact.objects.filter(pk=item.pk).exists())

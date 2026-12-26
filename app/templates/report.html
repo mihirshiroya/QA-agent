@@ -4,3 +4,5 @@
 <table><tr><th>Phase<th>Target<th>Expected<th>Actual<th>Time (ms)<th>Passed</tr>
 {% for step in attempt.stepresult_set.all %}<tr><td>{{ step.data.phase }}<td>{{ step.data.target }}<td>{{ step.data.expected }}<td>{{ step.data.actual }}<td>{{ step.data.elapsed_ms }}<td>{{ step.data.passed }}</tr>{% endfor %}</table>
 {% endfor %}
+<h2>Evidence</h2>
+{% for name,url in items %}{% if url %}<a href="{{ url }}">{{ name }}</a>{% else %}{{ name }} expired{% endif %}{% empty %}Missing or expired{% endfor %}
