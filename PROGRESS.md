@@ -1,13 +1,14 @@
 # Autonomous QA Agent
 
 
-- [ ] **Step 01: Repository and tooling**
-  - [ ] 01.1 Create the folder layout above and initialize git.
-  - [ ] 01.2 Set up Python with pinned dependencies and a lock file.
-  - [ ] 01.3 Add Docker Compose for PostgreSQL, Redis and MinIO, with health checks.
-  - [ ] 01.4 Add linting, type checks, pytest and a CI workflow.
-  - [ ] 01.5 Add .env.example without real secrets, a .gitignore and short setup instructions.
+- [x] **Step 01: Repository and tooling**
+  - [x] 01.1 Create the folder layout above and initialize git.
+  - [x] 01.2 Set up Python with pinned dependencies and a lock file.
+  - [x] 01.3 Add Docker Compose for PostgreSQL, Redis and MinIO, with health checks.
+  - [x] 01.4 Add linting, type checks, pytest and a CI workflow.
+  - [x] 01.5 Add .env.example without real secrets, a .gitignore and short setup instructions.
 
+  - Fresh clone of 08e6f70 passed sh infra/check.sh with new credentials and volumes. All three services healthy, Ruff and strict mypy clean, three read/write tests passed. CI uses the same command.
 - [ ] **Step 02: Demo store (ground truth)**
   - [ ] 02.1 Build catalog, cart, sign-in and checkout simulation with accessible names and test IDs.
   - [ ] 02.2 Add a reset command, seeded accounts, isolated fixture IDs and a build identifier.
