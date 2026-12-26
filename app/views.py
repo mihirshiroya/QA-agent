@@ -22,6 +22,7 @@ from .evidence import download, link
 from .models import Artifact, Membership, Project
 from .reports import api_report, report_data
 from .runs import routes
+from .visual import review
 
 if TYPE_CHECKING:
     BaseSetup = forms.ModelForm[Project]
@@ -160,3 +161,4 @@ urlpatterns.append(
 urlpatterns.append(path("evidence/<str:token>", download))
 urlpatterns.append(path("runs/<int:pk>/designer/", designer))
 urlpatterns.append(path("api/runs/<int:pk>/report", api_report))
+urlpatterns.append(path("runs/<int:pk>/visual/", review, name="visual"))

@@ -125,7 +125,17 @@ class Access(TestCase):
         with patch.dict("os.environ", QA_LOCAL_DEMO="1"):
             execute(pk)
         self.assertEqual(Run.objects.get(pk=pk).status, "Pass")
-        self.assertEqual(Artifact.objects.count(), 4)
+        self.assertEqual(
+            Artifact.objects.exclude(object_key__endswith="candidate.png").count(), 4
+        )
+        from .models import Baseline
+
+        url = f"/runs/{pk}/visual/"
+        self.assertContains(self.client.get(url), "Needs review")
+        item = Artifact.objects.get(object_key__endswith="candidate.png")
+        self.client.post(url, {"digest": item.digest})
+        self.assertContains(self.client.get(url), "Matches baseline")
+        Baseline.objects.all().delete()
         self.assertContains(self.client.get(f"/runs/{pk}/designer/"), "Export script")
         self.assertTrue(
             self.client.get(f"/runs/{pk}/designer/?export=1").content.startswith(b"PK")

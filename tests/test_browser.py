@@ -42,3 +42,26 @@ def test_plan() -> None:
             design("Keep one notebook after reload", "one notebook", "x", model) is None
         )
         assert model.call_count == 2
+
+
+def test_visual() -> None:
+    from runner.visual import THRESHOLD, capture, compare
+
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=shutil.which("chromium"))
+        page = browser.new_page(
+            viewport={"width": 1024, "height": 768}, locale="en-US", timezone_id="UTC"
+        )
+        with store() as origin:
+            page.goto(origin)
+            baseline = capture(page)
+            for _ in range(10):
+                page.reload()
+                assert compare(baseline, capture(page))[0] == 0
+        for variant in ("clip", "price"):
+            with store(variant) as origin:
+                page.goto(origin)
+                score, _ = compare(baseline, capture(page))
+                print(variant, score)
+                assert score >= THRESHOLD
+        browser.close()

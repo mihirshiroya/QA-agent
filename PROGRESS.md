@@ -102,9 +102,10 @@
 
 - [ ] **Step 13: Visual regression (Q10)**
   - [ ] 13.1 Pin viewport, fonts, image, timezone, locale and data; disable transitions; mask approved regions.
-  - [ ] 13.2 Compare PNGs deterministically; start at 0.1% changed pixels, record the threshold, flag size changes.
-  - [ ] 13.3 Build baseline / candidate / diff view.
-  - [ ] 13.4 Require reviewer approval with history; keep baselines until replaced.
+  - [x] 13.2 Compare PNGs deterministically; start at 0.1% changed pixels, record the threshold, flag size changes.
+  - [x] 13.3 Build baseline / candidate / diff view.
+  - [x] 13.4 Require reviewer approval with history; keep baselines until replaced.
+  - Ten unchanged Chromium captures were identical. Clipping changed 5.26% and price displacement 0.305%. Viewport, locale, timezone and font are fixed. Browser image remains unpinned.
 
 - [ ] **Step 14: Issues and GitHub (Q11, Q12)**
   - [ ] 14.1 Fingerprint by project, criterion, assertion and category; reviewer confirms matches.

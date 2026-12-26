@@ -10,6 +10,7 @@ from agent.discover import discover
 from agent.planner import Plan, compile_case, design
 from runner.fixture import guard, store
 from runner.reference import check
+from runner.visual import capture
 
 from .evidence import save
 from .jobs import finish, heartbeat
@@ -41,8 +42,15 @@ def perform(pk: int) -> None:
         folder = Path(temp)
         with sync_playwright() as pw:
             browser = pw.chromium.launch(executable_path=shutil.which("chromium"))
-            scan = browser.new_page(service_workers="block")
+            scan = browser.new_page(
+                service_workers="block",
+                viewport={"width": 1024, "height": 768},
+                locale="en-US",
+                timezone_id="UTC",
+            )
             data = discover(scan, origin, folder)
+            scan.goto(origin)
+            candidate = capture(scan)
             scan.close()
         if not any(c["id"] == "add" for c in data["screens"]["/"]):
             finish(pk, "Blocked", "Add control not observed", [])
@@ -70,6 +78,7 @@ def perform(pk: int) -> None:
             finish(pk, "Blocked", "Unexpected request", [])
             return
         steps = result["steps"]
+        save(attempt, "candidate.png", candidate, sensitive=False)
         save(attempt, "trace.json", json.dumps(steps).encode(), sensitive=False)
         for name in ("add.png", "reload.png", "case.webm"):
             save(attempt, name, (folder / name).read_bytes(), sensitive=False)
