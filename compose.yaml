@@ -26,7 +26,7 @@ services:
     ports: ["127.0.0.1:9000:9000"]
     volumes: ["objects:/bitnami/minio/data"]
     healthcheck:
-      test: ["CMD", "curl", "-fsS", "http://localhost:9000/minio/health/ready"]
+      test: ["CMD-SHELL", "grep -qx minio /proc/1/comm && curl -fsS http://localhost:9000/minio/health/ready"]
       interval: 2s
       timeout: 3s
       retries: 30
