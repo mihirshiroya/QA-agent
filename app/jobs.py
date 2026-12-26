@@ -33,7 +33,11 @@ def claim(pk: int) -> int | None:
         not run.snapshot.get("case")
         or run.revision.project.origin != "http://127.0.0.1:18761"
     ):
-        update(run, "Blocked", "Requires a validated local demo case")
+        update(
+            run,
+            "Blocked",
+            "Specify one Notebook after reload and expected quantity one",
+        )
         return None
     attempt = Attempt.objects.create(
         run=run, case_id=run.snapshot["case"], status="Running"
@@ -59,7 +63,9 @@ def finish(pk: int, status: str, message: str, steps: list[dict[str, Any]]) -> N
 
 
 def local_run(pk: int) -> None:
-    finish(pk, "Blocked", "Local adapter unavailable", [])
+    from .local import perform
+
+    perform(pk)
 
 
 def execute(pk: int) -> None:

@@ -8,6 +8,7 @@ from django.urls import path
 from django.utils.timezone import now
 
 from .jobs import update
+from .local import prepare
 from .models import (
     CaseRevision,
     Criterion,
@@ -53,13 +54,21 @@ def api(request: HttpRequest, pk: int, action: str = "detail") -> HttpResponse:
         )
         if not rev:
             return HttpResponse(status=409)
-        case = CaseRevision.objects.filter(criterion__revision=rev).first()
+        case = (
+            CaseRevision.objects.filter(
+                pk=run.snapshot.get("case"), criterion__revision=rev
+            ).first()
+            if action == "rerun"
+            else prepare(rev, str(uuid4()))
+        )
         snapshot = {
             "case": case.pk if case else None,
             "criteria": list(
                 Criterion.objects.filter(revision=rev).values_list("pk", flat=True)
             ),
             "fixture_version": "store-v1",
+            "model": "fixture-v1",
+            "prompt": "cart-v1",
             "fixture": str(uuid4()),
             "build": "local",
             "browser_image_digest": None,

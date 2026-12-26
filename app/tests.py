@@ -105,3 +105,30 @@ class Access(TestCase):
         self.assertEqual(self.client.get(url).status_code, 410)
         purge()
         self.assertFalse(Artifact.objects.filter(pk=item.pk).exists())
+
+    def test_local(self) -> None:
+        from unittest.mock import patch
+
+        from django.utils.timezone import now
+
+        from .evidence import purge
+        from .jobs import execute
+        from .models import Artifact, Run
+
+        self.client.post(
+            self.url + "history/",
+            {"text": "Keep one notebook after reload", "expected": "One notebook"},
+        )
+        pk = self.client.post(
+            f"/api/projects/{self.project.pk}/runs", {"key": "run"}
+        ).json()["id"]
+        with patch.dict("os.environ", QA_LOCAL_DEMO="1"):
+            execute(pk)
+        self.assertEqual(Run.objects.get(pk=pk).status, "Pass")
+        self.assertEqual(Artifact.objects.count(), 4)
+        self.assertContains(self.client.get(f"/runs/{pk}/designer/"), "Export script")
+        self.assertTrue(
+            self.client.get(f"/runs/{pk}/designer/?export=1").content.startswith(b"PK")
+        )
+        Artifact.objects.update(expires=now())
+        purge()

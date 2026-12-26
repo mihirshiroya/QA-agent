@@ -1,0 +1,9 @@
+<a href="/runs/{{ run.pk }}/">Report</a>
+<h1>{{ run.revision.text }}</h1>
+{% if case %}<p>{{ case.criterion.key }} · {{ case.criterion.expected }}</p>
+<pre>{{ case.plan }}</pre>
+<a href="?export=1">Export script, fixture and dependencies</a>
+<details><summary>Python</summary><pre>{{ source }}</pre></details>
+{% else %}No compiled case. The local planner supports one notebook after reload.{% endif %}
+<h2>Discovery and execution</h2>{% for event in events %}<p>{{ event.data.step }}</p>
+{% for edge in event.data.map.edges %}<div>{{ edge.0 }} → {{ edge.1 }} → {{ edge.2 }}</div>{% endfor %}{% endfor %}

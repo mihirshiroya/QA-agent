@@ -23,3 +23,22 @@ def test_discovery(tmp_path: Path) -> None:
         page.goto(origin + "/cart/")
         assert page.get_by_text("Cart empty").is_visible()
         browser.close()
+
+
+def test_plan() -> None:
+    from unittest.mock import Mock
+
+    from agent.planner import design, fake
+
+    assert design("cart works", "one notebook", "x") is None
+    for bad in [
+        dict(fake(), target="unseen"),
+        dict(fake(), actions=("delete", "reload")),
+        dict(fake(), quantity=2),
+        {},
+    ]:
+        model = Mock(return_value=bad)
+        assert (
+            design("Keep one notebook after reload", "one notebook", "x", model) is None
+        )
+        assert model.call_count == 2

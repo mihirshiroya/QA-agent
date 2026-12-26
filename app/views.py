@@ -17,6 +17,7 @@ from django.urls import path
 from django.utils.timezone import now
 from django.views.static import serve
 
+from .designer import designer
 from .evidence import download, link
 from .models import Artifact, Membership, Project
 from .runs import routes
@@ -154,3 +155,4 @@ urlpatterns.append(
     )
 )
 urlpatterns.append(path("evidence/<str:token>", download))
+urlpatterns.append(path("runs/<int:pk>/designer/", designer))

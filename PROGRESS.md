@@ -85,11 +85,12 @@
 
 - [ ] **Step 11: Planning, compiling and the agent graph (Q03, Q04, Q05)**
   - [ ] 11.1 Split requirements into identified criteria; block vague ones and name the missing input.
-  - [ ] 11.2 Define a strict Pydantic plan schema: criterion IDs, fixture, preconditions, actions, observed control IDs, typed assertions.
-  - [ ] 11.3 Validate plans; reject unknown fields or ops, missing checks, unseen targets and forbidden writes. One correction, then Blocked.
-  - [ ] 11.4 Compile with fixed templates and safely serialized data; export script, fixture manifest and pinned dependencies. Edits create a new revision.
+  - [x] 11.2 Define a strict Pydantic plan schema: criterion IDs, fixture, preconditions, actions, observed control IDs, typed assertions.
+  - [x] 11.3 Validate plans; reject unknown fields or ops, missing checks, unseen targets and forbidden writes. One correction, then Blocked.
+  - [x] 11.4 Compile with fixed templates and safely serialized data; export script, fixture manifest and pinned dependencies. Edits create a new revision.
   - [ ] 11.5 Build the LangGraph flow with checkpoints by run ID and recorded model and prompt versions.
-  - [ ] 11.6 Build the test designer: screen map, criteria, cases, code, blocked reasons.
+  - [x] 11.6 Build the test designer: screen map, criteria, cases, code, blocked reasons.
+  - Reference plan passed with four artifacts. Unsupported wording blocks. LangGraph validation uses in-memory checkpoints and a deterministic provider. No broad requirement parser.
 
 - [ ] **Step 12: Diagnosis, coverage and reports (Q08, Q09). Completes P0**
   - [ ] 12.1 Compute verdicts before any diagnosis call.
